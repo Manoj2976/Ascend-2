@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export default function Ring({ pct = 0, size = 120, stroke = 12, from = "#4f6bff", to = "#8b5cf6", children }) {
+export default function Ring({ pct = 0, size = 120, stroke = 12, from = "#b5c86e", to = "#69d68f", children }) {
   const id = useId();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;

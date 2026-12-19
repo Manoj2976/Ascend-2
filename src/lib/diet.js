@@ -1,7 +1,7 @@
 import { addDays, dowOf } from "./dates";
 
 export const MEALS = ["Breakfast", "Lunch", "Snacks", "Dinner"];
-export const MEAL_COLORS = { Breakfast: "#ff9f0a", Lunch: "#30c85e", Snacks: "#bf5af2", Dinner: "#0a84ff" };
+export const MEAL_COLORS = { Breakfast: "#e8c98a", Lunch: "#69d68f", Snacks: "#a8d8a8", Dinner: "#7fd8b2" };
 
 export const DEFAULT_DIET = () => ({
   goals: { calories: 2000, protein: 60, water: 8 }, // starting points only: the user edits these

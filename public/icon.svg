@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ascend Bold App Icon">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6366f1"/>
-      <stop offset="1" stop-color="#ec4899"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e6b47"/><stop offset="1" stop-color="#05331f"/>
     </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <path d="M150 340l106-168 106 168" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <ellipse cx="150" cy="20" rx="360" ry="200" fill="url(#sheen)"/>
+    <circle cx="460" cy="470" r="190" fill="#69d68f" opacity=".22"/>
+  </g>
+  <!-- Bold app-icon A: huge white A, mint chevron crossbar -->
+  <path d="M116 408 256 104l140 304h-92l-48-118-48 118z" fill="#ffffff"/>
+  <path d="M188 330l68-52 68 52-30 34-38-28-38 28z" fill="#69d68f"/>
 </svg>

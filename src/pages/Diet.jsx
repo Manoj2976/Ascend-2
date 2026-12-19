@@ -108,7 +108,7 @@ function LogTab({ dateKey }) {
             <h3>Calories</h3>
           </div>
           <div className="today-body">
-            <Ring pct={goals.calories ? t.kcal / goals.calories : 0} size={124} stroke={13} from="#ff9f0a" to="#ff375f">
+            <Ring pct={goals.calories ? t.kcal / goals.calories : 0} size={124} stroke={13} from="#e8c98a" to="#69d68f">
               <div className="ring-big">
                 <strong>{Math.round(t.kcal)}</strong>
                 <span>of {goals.calories} kcal</span>
@@ -134,7 +134,7 @@ function LogTab({ dateKey }) {
                   {round(t.protein)} / {goals.protein} g
                 </span>
               </div>
-              <Bar pct={goals.protein ? t.protein / goals.protein : 0} color="#5e5ce6" height={9} />
+              <Bar pct={goals.protein ? t.protein / goals.protein : 0} color="#b5c86e" height={9} />
             </div>
             <div className="row between small">
               <span>Carbs</span>

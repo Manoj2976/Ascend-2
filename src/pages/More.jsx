@@ -3,12 +3,12 @@ import { BarChart3, BookOpen, Briefcase, ChevronRight, Clock, Salad, Settings } 
 import PageHeader, { Page } from "../components/PageHeader";
 
 const ITEMS = [
-  { to: "/timetable", icon: Clock, label: "Time Table", hint: "Weekly classes, labs and study blocks", tint: "#5e5ce6" },
-  { to: "/diet", icon: Salad, label: "Diet", hint: "Meals, calories, water and a weekly plan", tint: "#ff375f" },
-  { to: "/journal", icon: BookOpen, label: "Journal", hint: "Daily log of your journey", tint: "#ff9f0a" },
-  { to: "/insights", icon: BarChart3, label: "Insights", hint: "Streaks, heatmap, weekly review", tint: "#30c85e" },
-  { to: "/placement", icon: Briefcase, label: "Placement", hint: "Companies and application stages", tint: "#0a84ff" },
-  { to: "/settings", icon: Settings, label: "Settings", hint: "Account, reminders, theme, backup", tint: "#8e8e93" },
+  { to: "/timetable", icon: Clock, label: "Time Table", hint: "Weekly classes, labs and study blocks", tint: "#b5c86e" },
+  { to: "/diet", icon: Salad, label: "Diet", hint: "Meals, calories, water and a weekly plan", tint: "#a8d8a8" },
+  { to: "/journal", icon: BookOpen, label: "Journal", hint: "Daily log of your journey", tint: "#8fe3ae" },
+  { to: "/insights", icon: BarChart3, label: "Insights", hint: "Streaks, heatmap, weekly review", tint: "#69d68f" },
+  { to: "/placement", icon: Briefcase, label: "Placement", hint: "Companies and application stages", tint: "#7fd8b2" },
+  { to: "/settings", icon: Settings, label: "Settings", hint: "Account, reminders, theme, backup", tint: "#a9cbb8" },
 ];
 
 export default function More() {
