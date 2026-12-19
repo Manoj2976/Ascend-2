@@ -4,10 +4,13 @@
 export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 export class ApiError extends Error {
-  constructor(status, message, fields = {}) {
+  constructor(status, message, fields = {}, data = {}) {
     super(message);
     this.status = status;
     this.fields = fields; // { email: "must be a well-formed email address", ... }
+    this.code = data.code || "";
+    this.email = data.email || "";
+    this.data = data;
   }
 }
 
@@ -41,14 +44,21 @@ export async function request(path, { method = "GET", body, token } = {}) {
     /* empty or non-JSON body */
   }
   if (!res.ok) {
-    throw new ApiError(res.status, data?.error || `Request failed (${res.status})`, data?.fields || {});
+    throw new ApiError(res.status, data?.error || data?.message || `Request failed (${res.status})`, data?.fields || {}, data || {});
   }
   return data;
 }
 
 export const authApi = {
+  // Step 1: email + password. Returns a JWT, or { otpRequired: true } with
+  // no token when the backend has login OTP enabled.
   login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
+  // Step 2: emailed sign-in code -> JWT (only issued after the code validates).
+  verifyLoginOtp: (email, code) => request("/api/auth/login/verify-otp", { method: "POST", body: { email, code } }),
+  resendLoginOtp: (email, password) => request("/api/auth/login/resend-otp", { method: "POST", body: { email, password } }),
   register: (name, email, password) => request("/api/auth/register", { method: "POST", body: { name, email, password } }),
+  verifyEmail: (payload) => request("/api/auth/verify-email", { method: "POST", body: typeof payload === "string" ? { token: payload } : payload }),
+  resendVerification: (email) => request("/api/auth/resend-verification", { method: "POST", body: { email } }),
 };
 
 export const stateApi = {

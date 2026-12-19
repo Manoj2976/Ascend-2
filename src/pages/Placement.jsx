@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { ArrowLeft, ArrowRight, Briefcase, ExternalLink, Plus } from "lucide-react";
 import PageHeader, { Empty, Page } from "../components/PageHeader";
 import { useStore } from "../lib/store";
@@ -15,8 +16,13 @@ export default function Placement() {
     if (i >= 0 && i < APP_STATUSES.length) updateApp(a.id, { status: APP_STATUSES[i] });
   };
 
-  const count = (s) => apps.filter((a) => a.status === s).length;
-  const active = apps.filter((a) => !["Rejected", "Offer"].includes(a.status)).length;
+  const { byStatus, counts, active } = useMemo(() => {
+    const byStatus = new Map(APP_STATUSES.map((st) => [st, []]));
+    for (const a of apps) if (byStatus.has(a.status)) byStatus.get(a.status).push(a);
+    const counts = Object.fromEntries([...byStatus].map(([st, list]) => [st, list.length]));
+    return { byStatus, counts, active: apps.filter((a) => !["Rejected", "Offer"].includes(a.status)).length };
+  }, [apps]);
+  const count = (s) => counts[s] || 0;
 
   return (
     <Page>
@@ -36,17 +42,15 @@ export default function Placement() {
       ) : (
         <div className="kanban">
           {APP_STATUSES.map((s) => (
-            <div key={s} className="kcol">
+            <div key={s} className="kcol" style={{ "--c": STATUS_COLORS[s] }}>
               <div className="kcol-head">
                 <i style={{ background: STATUS_COLORS[s] }} />
                 <strong>{s}</strong>
                 <span className="muted small">{count(s)}</span>
               </div>
               <div className="kcol-body">
-                {apps
-                  .filter((a) => a.status === s)
-                  .map((a) => (
-                    <div key={a.id} className="kcard" onClick={() => openApp(a)}>
+                {(byStatus.get(s) || []).map((a) => (
+                    <div key={a.id} className="kcard" style={{ "--c": STATUS_COLORS[s] }} onClick={() => openApp(a)}>
                       <strong>{a.company}</strong>
                       {a.role && <span className="muted small">{a.role}</span>}
                       {a.notes && <p className="small knote">{a.notes}</p>}

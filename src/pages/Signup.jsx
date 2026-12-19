@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import AuthLayout, { PasswordInput } from "../components/AuthLayout";
 import { useAuth } from "../lib/auth";
+import OtpVerify from "../components/OtpVerify";
+import { useNavigate } from "react-router-dom";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -16,6 +18,7 @@ const hint = (p) => {
 
 export default function Signup() {
   const { signup, continueAsGuest } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,6 +28,8 @@ export default function Signup() {
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
   const [fields, setFields] = useState({});
+  const [sentTo, setSentTo] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!busy) {
@@ -52,13 +57,40 @@ export default function Signup() {
     if (Object.keys(f).length) return;
     setBusy(true);
     try {
-      await signup(name, email, password);
+      const r = await signup(name, email, password);
+      if (!r?.token) {
+        // Email verification required before first sign-in.
+        setSentTo(r?.email || email.trim());
+        setNotice(r?.message || "Check your inbox for the 6-digit verification code.");
+        setBusy(false);
+      }
     } catch (err) {
       if (err.fields && Object.keys(err.fields).length) setFields(err.fields);
       setError(err.status === 409 ? "That email is already registered. Try signing in." : err.status === 403 ? "Sign-ups are closed on this server." : err.message);
       setBusy(false);
     }
   };
+
+  if (sentTo) {
+    return (
+      <AuthLayout
+        title="Check your email"
+        subtitle={`We sent a 6-digit code to ${sentTo}. Enter it to activate your account, then sign in.`}
+        footer={
+          <p>
+            Already verified? <Link to="/login">Sign in</Link>
+          </p>
+        }
+      >
+        {notice && (
+          <div className="auth-msg auth-ok" role="status" aria-live="polite" style={{ marginBottom: 12 }}>
+            {notice}
+          </div>
+        )}
+        <OtpVerify email={sentTo} onVerified={() => navigate("/login")} />
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout

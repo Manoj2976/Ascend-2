@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
-import { AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import PageHeader, { Empty, Page } from "../components/PageHeader";
 import TaskItem from "../components/TaskItem";
 import { useStore } from "../lib/store";
 import { useUI } from "../lib/ui";
-import { dayStats, tasksOn } from "../lib/tasks";
+import { isDone, tasksOn } from "../lib/tasks";
 import { catColor } from "../lib/constants";
 import { fmtDate, fromKey, monthKey, monthLabel, monthMatrix, shiftMonth, todayKey } from "../lib/dates";
 
@@ -20,8 +19,30 @@ export default function Calendar() {
 
   const [y, m] = month.split("-").map(Number);
   const weeks = useMemo(() => monthMatrix(y, m - 1), [y, m]);
-  const dayTasks = tasksOn(state.tasks, selected);
-  const sStats = dayStats(state.tasks, selected);
+  // Compute each visible day once (was: tasksOn + dayStats per cell, twice).
+  const dayData = useMemo(() => {
+    const map = new Map();
+    for (const key of weeks.flat()) {
+      const list = tasksOn(state.tasks, key);
+      const done = list.filter((t) => isDone(t, key)).length;
+      map.set(key, {
+        list,
+        done,
+        total: list.length,
+        pct: list.length ? done / list.length : 0,
+        cats: [...new Set(list.map((t) => t.category))].slice(0, 3),
+      });
+    }
+    return map;
+  }, [weeks, state.tasks]);
+  const selectedData = useMemo(() => {
+    const hit = dayData.get(selected);
+    if (hit) return hit;
+    const list = tasksOn(state.tasks, selected);
+    return { list, done: list.filter((t) => isDone(t, selected)).length, total: list.length };
+  }, [dayData, selected, state.tasks]);
+  const dayTasks = selectedData.list;
+  const sStats = { done: selectedData.done, total: selectedData.total };
 
   const go = (n) => setMonth((p) => shiftMonth(p, n));
   const jumpToday = () => {
@@ -64,13 +85,13 @@ export default function Calendar() {
           <div className="cal-body">
             {weeks.flat().map((key) => {
               const inMonth = key.slice(0, 7) === month;
-              const s = dayStats(state.tasks, key);
-              const cats = [...new Set(tasksOn(state.tasks, key).map((t) => t.category))].slice(0, 3);
+              const s = dayData.get(key);
+              const cats = s.cats;
               const cls = ["cal-day", !inMonth && "out", key === today && "is-today", key === selected && "sel", s.total > 0 && s.done === s.total && "all-done"]
                 .filter(Boolean)
                 .join(" ");
               return (
-                <button key={key} className={cls} onClick={() => setSelected(key)} aria-label={`${fmtDate(key)}: ${s.done} of ${s.total} done`}>
+                <button key={key} className={cls} onClick={() => setSelected(key)} aria-label={`${fmtDate(key)}: ${s.done} of ${s.total} done${cats.length ? `, categories ${cats.join(", ")}` : ""}`} title={cats.length ? `Categories: ${cats.join(", ")}` : undefined}>
                   <span className="cal-num">{fromKey(key).getDate()}</span>
                   <span className="cal-dots">
                     {cats.map((c) => (
@@ -101,11 +122,9 @@ export default function Calendar() {
             <Empty title="Free day" text="Nothing scheduled." action={<button className="btn btn-ghost btn-sm" onClick={() => openTask(null, { date: selected })}>Plan something</button>} />
           ) : (
             <div className="list">
-              <AnimatePresence initial={false}>
-                {dayTasks.map((t) => (
-                  <TaskItem key={t.id} task={t} dateKey={selected} />
-                ))}
-              </AnimatePresence>
+              {dayTasks.map((t) => (
+                <TaskItem key={t.id} task={t} dateKey={selected} />
+              ))}
             </div>
           )}
         </section>

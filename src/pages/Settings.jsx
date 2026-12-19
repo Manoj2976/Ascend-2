@@ -19,8 +19,8 @@ const Row = ({ title, hint, children }) => (
   </div>
 );
 
-const Switch = ({ on, onChange, label }) => (
-  <button role="switch" aria-checked={on} aria-label={label} className={`switch ${on ? "on" : ""}`} onClick={() => onChange(!on)}>
+const Switch = ({ on, onChange, label, disabled = false }) => (
+  <button role="switch" aria-checked={on} aria-label={label} disabled={disabled} className={`switch ${on ? "on" : ""}`} onClick={() => onChange(!on)}>
     <i />
   </button>
 );
@@ -35,6 +35,16 @@ export default function Settings() {
   const [msg, setMsg] = useState("");
 
   const enable = async () => setPerm(await ensurePermission());
+  const notificationsBlocked = perm === "denied" || perm === "unsupported";
+  // The switch reflects reality: ON only when the preference is on AND the
+  // browser will actually deliver notifications.
+  const toggleNotifications = async (v) => {
+    if (!v) return setSettings({ notifications: false });
+    const p = await ensurePermission();
+    setPerm(p);
+    setSettings({ notifications: p === "granted" });
+    if (p !== "granted") setMsg(p === "denied" ? "Notifications are blocked. Allow them in your browser's site settings, then turn this on." : "Notifications aren't available in this browser.");
+  };
 
   const test = async () => {
     const p = await ensurePermission();
@@ -121,14 +131,14 @@ export default function Settings() {
         <h3>
           <BellRing size={17} /> Reminders
         </h3>
-        <Row title="Notifications" hint={perm === "granted" ? "Allowed in this browser" : perm === "denied" ? "Blocked — change in browser site settings" : perm === "unsupported" ? "Not supported here" : "Permission needed"}>
+        <Row title="Notifications" hint={perm === "granted" ? "Allowed in this browser" : perm === "denied" ? "Blocked in this browser — reminders cannot be delivered until you allow them in site settings" : perm === "unsupported" ? "Not supported here — reminders cannot be delivered" : "Permission needed before reminders can be delivered"}>
           <div className="row gap">
             {perm !== "granted" && perm !== "unsupported" && perm !== "denied" && (
               <button className="btn btn-primary btn-sm" onClick={enable}>
                 <Bell size={15} /> Allow
               </button>
             )}
-            <Switch on={s.notifications} onChange={(v) => setSettings({ notifications: v })} label="Notifications" />
+            <Switch on={s.notifications && perm === "granted"} disabled={notificationsBlocked} onChange={toggleNotifications} label="Notifications" />
           </div>
         </Row>
         <Row title="Remind me for" hint="After a task's time, keep reminding for this long">

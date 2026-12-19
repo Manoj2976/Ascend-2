@@ -61,7 +61,7 @@ export default function Targets() {
                   </div>
                   {kids.length > 0 && (
                     <div className="stack kids">
-                      {kids.map((k) => (
+                      {kids.map((k, i) => (
                         <div key={k.id}>
                           <div className="row between small">
                             <span>{k.title}</span>
@@ -102,7 +102,7 @@ export default function Targets() {
           </div>
         ) : (
           <div className="grid g3">
-            {monthly.map((g) => {
+            {monthly.map((g, i) => {
               const linked = state.tasks.filter((t) => t.goalId === g.id).length;
               return (
                 <div key={g.id} className="card goal">
@@ -152,7 +152,7 @@ export default function Targets() {
           </div>
         ) : (
           <div className="grid g3">
-            {daily.map((g) => {
+            {daily.map((g, i) => {
               const n = dailyCount(g, today);
               const streak = dailyStreak(g, today, addDays);
               const last7 = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));

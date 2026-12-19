@@ -34,3 +34,7 @@ export const syncLabel = (status) =>
 export function SyncDot({ status }) {
   return status === "offline" || status === "error" ? <CloudOff size={12} /> : null;
 }
+
+// Short form for the narrow sidebar (full text stays available via title).
+export const syncShortLabel = (status) =>
+  ({ syncing: "Saving…", synced: "Synced", offline: "Offline", error: "Sync problem", conflict: "Needs your choice", off: "On this device" })[status] || "";

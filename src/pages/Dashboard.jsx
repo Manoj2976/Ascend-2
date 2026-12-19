@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import { ArrowRight, CalendarClock, Flame, Minus, Mountain, Plus, Sparkles, Zap } from "lucide-react";
 import { Page, Empty } from "../components/PageHeader";
 import Ring, { Bar } from "../components/Ring";
 import TaskItem from "../components/TaskItem";
+import Check from "../components/Check";
+import { catColor } from "../lib/constants";
 import FocusTimer from "../components/FocusTimer";
 import { useStore } from "../lib/store";
 import { useUI } from "../lib/ui";
@@ -15,20 +16,25 @@ import { parseQuickAdd } from "../lib/quickadd";
 import { daysBetween, fmtDate, fmtTime, greeting, monthKey, monthLabel, todayKey } from "../lib/dates";
 
 export default function Dashboard() {
-  const { state, addTask, updateTask, logDaily } = useStore();
+  const { state, addTask, updateTask, toggleTask, logDaily } = useStore();
   const { openTask, openGoal } = useUI();
   const [quick, setQuick] = useState("");
 
   const today = todayKey();
   const { tasks, goals, settings } = state;
-  const list = tasksOn(tasks, today);
-  const stats = dayStats(tasks, today);
-  const streak = currentStreak(tasks, today, settings.streakThreshold);
-  const overdue = overdueTasks(tasks, today);
-  const monthly = goals.filter((g) => g.type === "MONTHLY" && g.month === monthKey());
-  const finals = goals.filter((g) => g.type === "FINAL");
-  const daily = goals.filter((g) => g.type === "DAILY");
-  const week = weekBars(tasks, today);
+  const { list, stats, streak, overdue, monthly, finals, daily, week } = useMemo(
+    () => ({
+      list: tasksOn(tasks, today),
+      stats: dayStats(tasks, today),
+      streak: currentStreak(tasks, today, settings.streakThreshold),
+      overdue: overdueTasks(tasks, today),
+      monthly: goals.filter((g) => g.type === "MONTHLY" && g.month === monthKey()),
+      finals: goals.filter((g) => g.type === "FINAL"),
+      daily: goals.filter((g) => g.type === "DAILY"),
+      week: weekBars(tasks, today),
+    }),
+    [tasks, goals, settings.streakThreshold, today]
+  );
   const next = list.find((t) => t.time && !isDone(t, today) && t.time >= new Date().toTimeString().slice(0, 5));
   const fresh = !tasks.length && !goals.length;
 
@@ -52,7 +58,7 @@ export default function Dashboard() {
         </div>
         <form className="quick" onSubmit={submitQuick}>
           <Sparkles size={16} />
-          <input value={quick} onChange={(e) => setQuick(e.target.value)} placeholder='Quick add — "Bath 9pm daily", "Study OS 7pm tomorrow"' aria-label="Quick add a task" />
+          <input value={quick} onChange={(e) => setQuick(e.target.value)} placeholder='Quick add — "Study OS 7pm tomorrow"' aria-label="Quick add a task" />
           <button className="btn btn-primary btn-sm" disabled={!quick.trim()}>
             Add
           </button>
@@ -162,7 +168,7 @@ export default function Dashboard() {
             <p className="muted">No monthly targets for this month.</p>
           ) : (
             <div className="stack">
-              {monthly.map((g) => (
+              {monthly.map((g, i) => (
                 <div key={g.id} className="mt" onClick={() => openGoal(g)}>
                   <div className="row between">
                     <span>{g.title}</span>
@@ -189,11 +195,9 @@ export default function Dashboard() {
             <Empty icon={<Zap size={22} />} title="A clean slate" text="Use quick add above or tap New." />
           ) : (
             <div className="list">
-              <AnimatePresence initial={false}>
-                {list.map((t) => (
-                  <TaskItem key={t.id} task={t} dateKey={today} />
-                ))}
-              </AnimatePresence>
+              {list.map((t) => (
+                <TaskItem key={t.id} task={t} dateKey={today} />
+              ))}
             </div>
           )}
 
@@ -204,7 +208,8 @@ export default function Dashboard() {
               </div>
               {overdue.slice(0, 4).map((t) => (
                 <div key={t.id} className="od-row">
-                  <span>
+                  <Check checked={false} color={catColor(t.category)} onChange={() => toggleTask(t.id, t.date)} />
+                  <span className="grow">
                     {t.title} <span className="muted small">· {fmtDate(t.date)}</span>
                   </span>
                   <button className="btn btn-ghost btn-sm" onClick={() => updateTask(t.id, { date: today, time: "" })}>
@@ -229,7 +234,7 @@ export default function Dashboard() {
               <p className="muted">Add a daily target like "3 DSA problems".</p>
             ) : (
               <div className="stack">
-                {daily.map((g) => {
+                {daily.map((g, i) => {
                   const n = dailyCount(g, today);
                   return (
                     <div key={g.id} className="dt">

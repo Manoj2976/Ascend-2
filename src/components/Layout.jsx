@@ -1,5 +1,4 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   BarChart3,
   BookOpen,
@@ -20,9 +19,10 @@ import { useStore } from "../lib/store";
 import { useAuth } from "../lib/auth";
 import { useUI } from "../lib/ui";
 import { useSync } from "../lib/sync";
-import { syncLabel } from "./SyncBanner";
+import { syncLabel, syncShortLabel } from "./SyncBanner";
 import { currentStreak } from "../lib/stats";
 import { todayKey } from "../lib/dates";
+import { prefetchRoute } from "../lib/routeLoaders";
 
 export const NAV = [
   { to: "/", icon: Home, label: "Today", end: true },
@@ -65,7 +65,15 @@ export function Sidebar() {
       </div>
       <nav>
         {NAV.map(({ to, icon: Icon, label, end }) => (
-          <NavLink key={to} to={to} end={end} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            onMouseEnter={() => prefetchRoute(to)}
+            onFocus={() => prefetchRoute(to)}
+            onTouchStart={() => prefetchRoute(to)}
+          >
             <Icon size={19} />
             <span>{label}</span>
           </NavLink>
@@ -85,7 +93,7 @@ export function Sidebar() {
           </span>
           <span className="grow acct-text">
             <strong>{who}</strong>
-            <small className={`sync-${status}`}>{auth.status === "user" ? syncLabel(status) : "Data stays on this device"}</small>
+            <small className={`sync-${status}`} title={auth.status === "user" ? syncLabel(status) : "Data stays on this device"}>{auth.status === "user" ? syncShortLabel(status) : "On this device"}</small>
           </span>
           <button className="icon-btn" onClick={logout} aria-label={auth.status === "user" ? "Log out" : "Sign in"} title={auth.status === "user" ? "Log out" : "Sign in"}>
             <LogOut size={17} />
@@ -113,12 +121,26 @@ export function TabBar() {
   return (
     <nav className="tabbar glass" aria-label="Main">
       {TABS.map(({ to, icon: Icon, label, end }) => (
-        <NavLink key={to} to={to} end={end} className={({ isActive }) => `tab ${isActive ? "active" : ""}`}>
+        <NavLink
+          key={to}
+          to={to}
+          end={end}
+          className={({ isActive }) => `tab ${isActive ? "active" : ""}`}
+          onMouseEnter={() => prefetchRoute(to)}
+          onFocus={() => prefetchRoute(to)}
+          onTouchStart={() => prefetchRoute(to)}
+        >
           <Icon size={22} />
           <span>{label}</span>
         </NavLink>
       ))}
-      <NavLink to="/more" className={`tab ${moreActive ? "active" : ""}`}>
+      <NavLink
+        to="/more"
+        className={`tab ${moreActive ? "active" : ""}`}
+        onMouseEnter={() => prefetchRoute("/more")}
+        onFocus={() => prefetchRoute("/more")}
+        onTouchStart={() => prefetchRoute("/more")}
+      >
         <MoreHorizontal size={22} />
         <span>More</span>
       </NavLink>
@@ -129,8 +151,8 @@ export function TabBar() {
 export function Fab() {
   const { openTask } = useUI();
   return (
-    <motion.button className="fab" whileTap={{ scale: 0.9 }} whileHover={{ scale: 1.05 }} onClick={() => openTask()} aria-label="New task">
+    <button className="fab" onClick={() => openTask()} aria-label="New task">
       <Plus size={26} />
-    </motion.button>
+    </button>
   );
 }

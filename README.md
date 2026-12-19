@@ -1,6 +1,6 @@
 # Ascend — Placement Journey (Frontend)
 
-React + Vite frontend with an iOS/macOS glass theme.
+React + Vite frontend with an iOS/macOS emerald-green Liquid Glass theme.
 
 ## Run
 
@@ -49,7 +49,13 @@ Set the backend address (see `.env.example`):
 VITE_API_URL=https://your-backend.onrender.com
 ```
 
-- **Sign up / Log in** call `POST /api/auth/register` and `POST /api/auth/login` and keep the returned JWT.
+- **Sign up** calls `POST /api/auth/register`. New accounts must verify their email first: the backend emails a 6-digit OTP code (hashed at rest, short expiry, attempt-limited); enter it on the signup/login screens or `/verify-email` (calls `POST /api/auth/verify-email` with `{email, code}`), and only then can they sign in. Login for an unverified account returns `403 EMAIL_NOT_VERIFIED` and the login page offers OTP entry and **Resend code** (`POST /api/auth/resend-verification`, generic response). Existing accounts created before verification existed are grandfathered for signup verification (login OTP, when enabled, still applies to them).
+- **Log in** is two steps when the backend has `LOGIN_OTP_ENABLED=true`: `POST /api/auth/login`
+  (email + password) returns `{otpRequired: true}` with no token and the backend emails a 6-digit
+  sign-in code; the login page switches to a code-entry step ("Check your email", resend with 60s
+  cooldown, back-to-sign-in) and `POST /api/auth/login/verify-otp` returns the JWT only after the
+  code validates. With the flag off (default), step 1 returns the JWT directly as before. A new
+  account first verifies its signup code, then its first sign-in also needs a login code.
 - The first request to a sleeping Render free service can take up to a minute; the pages say so.
 - **Guest mode** works with no backend at all.
 - Each account has its own data on the device (`ascend:v1:u:<email>`); guest data is `ascend:v1`. Logging out does not delete anything.
@@ -79,7 +85,7 @@ Item ids are now UUIDs (older short ids are converted automatically the first ti
 src/
   lib/          dates, tasks, goals, stats, reminders, store, api, auth, timetable, diet
   components/   Layout, TaskItem, modals, ReminderEngine, ReminderBanner, FocusTimer, Heatmap, Ring
-  pages/        Dashboard, Tasks, Calendar, Targets, Journal, Insights, Timetable, Diet, Placement, Settings, Login, Signup, More
-  index.css     Glass theme (light + dark)
+  pages/        Dashboard, Tasks, Calendar, Targets, Journal, Insights, Timetable, Diet, Placement, Settings, Login, Signup, VerifyEmail, More
+  index.css     Royal-blue Liquid Glass theme (light + dark)
 public/         manifest, service worker, icon
 ```

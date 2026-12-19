@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { memo } from "react";
 import { Bell, Link2, Repeat } from "lucide-react";
 import Check from "./Check";
 import { useStore } from "../lib/store";
@@ -7,7 +7,7 @@ import { taskStatus, isDone } from "../lib/tasks";
 import { catColor } from "../lib/constants";
 import { fmtTime, mmss } from "../lib/dates";
 
-export default function TaskItem({ task, dateKey, showDate = false }) {
+function TaskItem({ task, dateKey, showDate = false }) {
   const { state, toggleTask } = useStore();
   const { openTask } = useUI();
   const now = useNow();
@@ -18,13 +18,9 @@ export default function TaskItem({ task, dateKey, showDate = false }) {
   const left = st.state === "ringing" ? Math.max(0, Math.round((st.end - now) / 1000)) : 0;
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+    <div
       className={`task ${done ? "is-done" : ""} ${st.state === "ringing" ? "is-ringing" : ""}`}
+      style={{ "--c": color }}
       onClick={() => openTask(task)}
     >
       <Check checked={done} color={color} onChange={() => toggleTask(task.id, dateKey)} />
@@ -38,7 +34,7 @@ export default function TaskItem({ task, dateKey, showDate = false }) {
               {fmtTime(task.time)}
             </span>
           )}
-          <span className="chip chip-cat">
+          <span className="chip chip-cat" style={{ "--c": color }}>
             <i style={{ background: color }} />
             {task.category}
           </span>
@@ -57,6 +53,8 @@ export default function TaskItem({ task, dateKey, showDate = false }) {
       </div>
       {st.state === "ringing" && <span className="badge badge-alert">Due now · {mmss(left)}</span>}
       {st.state === "missed" && <span className="badge badge-miss">Missed</span>}
-    </motion.div>
+    </div>
   );
 }
+
+export default memo(TaskItem);

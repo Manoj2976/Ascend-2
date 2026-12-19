@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { authApi } from "./api";
+
+export { authApi };
 import { GUEST_KEY } from "./store";
+import { loginIssuedToken } from "./loginOtp";
 
 // status: "out" (show login) | "guest" (local only, no account) | "user" (signed in)
 const KEY = "ascend:auth";
@@ -32,15 +35,41 @@ export function AuthProvider({ children }) {
 
   const signIn = (r) => setAuth({ status: "user", token: r.token, email: r.email, name: r.name || "" });
 
-  const login = useCallback(async (email, password) => signIn(await authApi.login(email.trim(), password)), []);
-  const signup = useCallback(async (name, email, password) => signIn(await authApi.register(name.trim(), email.trim(), password)), []);
+  // Sign-in step 1 (email + password). With login OTP enabled the backend
+  // returns { otpRequired: true } and no token, so only sign in when a JWT
+  // was actually issued; the caller then shows the OTP step.
+  const login = useCallback(async (email, password) => {
+    const r = await authApi.login(email.trim(), password);
+    if (loginIssuedToken(r)) signIn(r);
+    return r;
+  }, []);
+  // Sign-in step 2: the emailed code. The JWT arrives only on success.
+  const verifyLoginOtp = useCallback(async (email, code) => {
+    const r = await authApi.verifyLoginOtp(email.trim(), code);
+    signIn(r);
+    return r;
+  }, []);
+  const resendLoginOtp = useCallback(
+    (email, password) => authApi.resendLoginOtp(email.trim(), password),
+    []
+  );
+  // New accounts must verify their email first: register returns no token,
+  // so only sign in if the backend actually issued one (older backends).
+  const signup = useCallback(async (name, email, password) => {
+    const r = await authApi.register(name.trim(), email.trim(), password);
+    if (r?.token) signIn(r);
+    return r;
+  }, []);
   const continueAsGuest = useCallback(() => setAuth({ status: "guest" }), []);
   const logout = useCallback(() => setAuth({ status: "out" }), []);
 
   // Each account keeps its own data on this device, so two people (or two accounts) never mix.
   const storageKey = auth.status === "user" ? `${GUEST_KEY}:u:${auth.email.toLowerCase()}` : GUEST_KEY;
 
-  const value = useMemo(() => ({ auth, storageKey, login, signup, continueAsGuest, logout }), [auth, storageKey, login, signup, continueAsGuest, logout]);
+  const value = useMemo(
+    () => ({ auth, storageKey, login, verifyLoginOtp, resendLoginOtp, signup, continueAsGuest, logout }),
+    [auth, storageKey, login, verifyLoginOtp, resendLoginOtp, signup, continueAsGuest, logout]
+  );
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }
 

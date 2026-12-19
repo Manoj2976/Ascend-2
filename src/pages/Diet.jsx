@@ -16,7 +16,7 @@ function MealCard({ meal, log, dateKey, planned }) {
   const items = mealItems(log, meal);
   const kcal = items.reduce((a, i) => a + (Number(i.kcal) || 0), 0);
   return (
-    <section className="card meal">
+    <section className="card meal" style={{ "--c": MEAL_COLORS[meal] }}>
       <div className="card-head">
         <h3>
           <i className="meal-dot" style={{ background: MEAL_COLORS[meal] }} />

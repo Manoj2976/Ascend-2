@@ -3,15 +3,25 @@ import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import AuthLayout, { PasswordInput } from "../components/AuthLayout";
 import { useAuth } from "../lib/auth";
+import OtpVerify from "../components/OtpVerify";
+import { loginNeedsOtp } from "../lib/loginOtp";
 
+// Two-step sign-in: email + password first. If the backend has login OTP
+// enabled and the password was correct, it emails a 6-digit code and returns
+// no token; this page then shows the code step, and the JWT (and the app)
+// only arrive after the code validates. With login OTP disabled, step 1
+// returns the token directly, exactly as before.
 export default function Login() {
-  const { login, continueAsGuest } = useAuth();
+  const { login, verifyLoginOtp, resendLoginOtp, continueAsGuest } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
+  const [unverified, setUnverified] = useState(false);
+  const [otpStep, setOtpStep] = useState(false);
+  const [notice, setNotice] = useState("");
 
   // free hosting can take a while to wake up: tell people instead of leaving a silent spinner
   useEffect(() => {
@@ -27,14 +37,68 @@ export default function Login() {
     e.preventDefault();
     if (busy) return;
     setError("");
+    setNotice("");
+    setUnverified(false);
     setBusy(true);
     try {
-      await login(email, password);
+      const r = await login(email, password);
+      if (loginNeedsOtp(r)) {
+        setOtpStep(true);
+        setNotice(r.message || "We sent a 6-digit sign-in code to your email. Enter it to finish signing in.");
+      }
+      // Otherwise a token was issued and auth state flips to signed-in.
     } catch (err) {
-      setError(err.status === 401 ? "Wrong email or password." : err.message);
+      if (err.code === "EMAIL_NOT_VERIFIED") {
+        setUnverified(true);
+        setError("Please verify your email before signing in. Enter the 6-digit code from your inbox below, or resend a new code.");
+      } else {
+        setError(err.status === 401 ? "Wrong email or password." : err.message);
+      }
+    } finally {
       setBusy(false);
     }
   };
+
+  const backToPassword = () => {
+    setOtpStep(false);
+    setPassword("");
+    setError("");
+    setNotice("");
+  };
+
+  if (otpStep) {
+    return (
+      <AuthLayout
+        title="Check your email"
+        subtitle="Your password was correct. Enter the 6-digit code we emailed you to finish signing in."
+        footer={
+          <button type="button" className="link-btn" onClick={backToPassword}>
+            Back to sign in
+          </button>
+        }
+      >
+        {notice && (
+          <div className="auth-msg auth-ok" role="status" aria-live="polite">
+            {notice}
+          </div>
+        )}
+        <OtpVerify
+          email={email}
+          lockEmail
+          submitLabel="Verify and sign in"
+          busyLabel="Signing in…"
+          hint="The code expires in 10 minutes and can be used once. Check spam if it doesn't arrive."
+          onSubmit={(em, code) => verifyLoginOtp(em, code)}
+          onResend={(em) => resendLoginOtp(em, password)}
+          onVerified={() => {
+            // JWT issued and stored by verifyLoginOtp; auth state flips to
+            // signed-in and the router leaves this page.
+            setNotice("Signed in.");
+          }}
+        />
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout
@@ -65,6 +129,11 @@ export default function Login() {
         <div className="auth-msg" role="alert" aria-live="assertive">
           {error}
         </div>
+        {notice && (
+          <div className="auth-msg auth-ok" role="status" aria-live="polite">
+            {notice}
+          </div>
+        )}
 
         <button className="btn btn-primary btn-block" disabled={busy || !email.trim() || !password}>
           {busy ? <Loader2 size={17} className="spin" /> : null}
@@ -72,6 +141,20 @@ export default function Login() {
         </button>
         {slow && <p className="small muted center">Waking the server up. The first sign-in can take up to a minute.</p>}
       </form>
+
+      {unverified && (
+        <div style={{ marginTop: 8 }}>
+          <OtpVerify
+            email={email}
+            autoFocus={false}
+            onVerified={(msg) => {
+              setUnverified(false);
+              setError("");
+              setNotice(`${msg} Now sign in with your password.`);
+            }}
+          />
+        </div>
+      )}
     </AuthLayout>
   );
 }

@@ -1,13 +1,12 @@
 import Select from "../components/Select";
-import { useMemo, useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 import { ListChecks, Plus, Search } from "lucide-react";
 import { Empty, Page } from "../components/PageHeader";
 import PageHeader from "../components/PageHeader";
 import TaskItem from "../components/TaskItem";
 import { useStore } from "../lib/store";
 import { useUI } from "../lib/ui";
-import { isDone, occursOn } from "../lib/tasks";
+import { buildTaskRows } from "../lib/tasks";
 import { addDays, fmtDate, todayKey } from "../lib/dates";
 import { CATEGORIES } from "../lib/constants";
 
@@ -21,35 +20,17 @@ export default function Tasks() {
   const [q, setQ] = useState("");
   const today = todayKey();
 
-  // Expand tasks into dated occurrences for the next 14 days (and the past 14 for overdue / completed)
-  const rows = useMemo(() => {
-    const out = [];
-    const needle = q.trim().toLowerCase();
-    const push = (t, key) => {
-      if (cat !== "All" && t.category !== cat) return;
-      if (needle && !t.title.toLowerCase().includes(needle)) return;
-      out.push({ t, key, done: isDone(t, key) });
-    };
-    for (const t of state.tasks) {
-      for (let i = -14; i <= 14; i++) {
-        const key = addDays(today, i);
-        if (occursOn(t, key)) push(t, key);
-      }
-    }
-    const byDate = (a, b) => a.key.localeCompare(b.key) || (a.t.time || "99").localeCompare(b.t.time || "99");
-    switch (filter) {
-      case "Today":
-        return out.filter((r) => r.key === today).sort(byDate);
-      case "Upcoming":
-        return out.filter((r) => r.key >= today && !r.done).sort(byDate);
-      case "Overdue":
-        return out.filter((r) => r.key < today && !r.done).sort(byDate);
-      case "Completed":
-        return out.filter((r) => r.done).sort((a, b) => b.key.localeCompare(a.key));
-      default:
-        return out.sort(byDate);
-    }
-  }, [state.tasks, filter, cat, q, today]);
+  // Overdue/search include every incomplete past occurrence; upcoming
+  // repeating tasks stay bounded to 14 days (see lib/tasks.js).
+  const rows = useMemo(
+    () => buildTaskRows(state.tasks, { today, filter, category: cat, query: q }),
+    [state.tasks, filter, cat, q, today]
+  );
+
+  // Always open a tab at the top instead of inheriting a mid-list scroll.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [filter]);
 
   const groups = useMemo(() => {
     const m = new Map();
@@ -66,7 +47,7 @@ export default function Tasks() {
     <Page>
       <PageHeader
         title="Tasks"
-        subtitle="Everything planned within ±2 weeks"
+        subtitle={q.trim() ? "Searching all tasks, including older overdue ones" : filter === "Overdue" ? "Every incomplete task from before today" : "Next 14 days, plus every older overdue task"}
         actions={
           <button className="btn btn-primary" onClick={() => openTask()}>
             <Plus size={16} /> New task
@@ -106,11 +87,9 @@ export default function Tasks() {
               {label(key)} <span className="muted small">{items.filter((r) => r.done).length}/{items.length}</span>
             </h4>
             <div className="list">
-              <AnimatePresence initial={false}>
-                {items.map(({ t }) => (
-                  <TaskItem key={`${t.id}:${key}`} task={t} dateKey={key} />
-                ))}
-              </AnimatePresence>
+              {items.map(({ t }) => (
+                <TaskItem key={`${t.id}:${key}`} task={t} dateKey={key} />
+              ))}
             </div>
           </section>
         ))

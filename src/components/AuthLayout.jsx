@@ -1,16 +1,10 @@
-import { motion } from "framer-motion";
 import { Background } from "./Layout";
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="auth-wrap">
       <Background />
-      <motion.main
-        className="auth-card glass"
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
-      >
+      <main className="auth-card glass">
         <div className="auth-brand">
           <img src="/icon.svg" alt="" width="44" height="44" />
           <span>Ascend</span>
@@ -19,7 +13,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         <p className="muted auth-sub">{subtitle}</p>
         {children}
         {footer && <div className="auth-foot">{footer}</div>}
-      </motion.main>
+      </main>
     </div>
   );
 }

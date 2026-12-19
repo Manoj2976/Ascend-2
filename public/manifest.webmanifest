@@ -1,5 +1,5 @@
 {
-  "name": "Ascend — Placement Journey",
+  "name": "Ascend \u2014 Placement Journey",
   "short_name": "Ascend",
   "description": "Daily, monthly and final targets with persistent reminders.",
   "start_url": "/",
@@ -7,6 +7,13 @@
   "background_color": "#eef2ff",
   "theme_color": "#eef2ff",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "/",
+  "scope": "/"
 }

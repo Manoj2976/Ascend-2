@@ -12,6 +12,7 @@ import { useStore } from "./store";
 const SyncCtx = createContext({ status: "off", syncNow: () => {}, conflict: null, resolve: () => {}, lastSynced: null });
 const SAVE_DELAY = 2000;
 const RETRY_MS = 30000;
+const RECONCILE_MIN_MS = 20000; // focus/visibility must not hammer the free DB
 
 const hasData = (s) =>
   s.tasks.length > 0 ||
@@ -51,6 +52,7 @@ export function SyncProvider({ children, storageKey }) {
   const busy = useRef(false);
   const timer = useRef(null);
   const conflictRef = useRef(null);
+  const lastReconcile = useRef(0);
 
   const saveMeta = (m) => {
     meta.current = m;
@@ -111,8 +113,13 @@ export function SyncProvider({ children, storageKey }) {
   );
 
   // Compare with the server, then pull, push or ask.
-  const reconcile = useCallback(async () => {
+  const reconcile = useCallback(async (force = false) => {
     if (!enabled || busy.current || conflictRef.current) return;
+    const nowMs = Date.now();
+    // Returning to the tab fires focus + visibilitychange together; one
+    // check per window is enough and saves database operations.
+    if (!force && nowMs - lastReconcile.current < RECONCILE_MIN_MS) return;
+    lastReconcile.current = nowMs;
     busy.current = true;
     setStatus("syncing");
     try {
@@ -144,7 +151,7 @@ export function SyncProvider({ children, storageKey }) {
       if (e.status === 409) {
         busy.current = false;
         saveMeta({ ...meta.current, rev: -1 }); // force a fresh comparison
-        return reconcile();
+        return reconcile(true);
       }
       onApiError(e);
     } finally {
@@ -154,12 +161,35 @@ export function SyncProvider({ children, storageKey }) {
 
   const schedule = useCallback(() => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => reconcile(), SAVE_DELAY);
-  }, [reconcile]);
+    timer.current = setTimeout(async () => {
+      // Known revision + local edits: PUT directly instead of GET then PUT,
+      // halving sync requests (and DB operations) for the common edit path.
+      if (!enabled || busy.current || conflictRef.current || meta.current.rev === null || meta.current.rev < 0) {
+        reconcile(true);
+        return;
+      }
+      busy.current = true;
+      setStatus("syncing");
+      try {
+        await push(meta.current.rev);
+      } catch (e) {
+        if (e.status === 409) {
+          busy.current = false;
+          saveMeta({ ...meta.current, rev: -1 });
+          reconcile(true);
+          return;
+        }
+        onApiError(e);
+      } finally {
+        busy.current = false;
+      }
+    }, SAVE_DELAY);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, reconcile, push, onApiError]);
 
   // First sync when the account opens
   useEffect(() => {
-    if (enabled) reconcile();
+    if (enabled) reconcile(true);
     return () => clearTimeout(timer.current);
   }, [enabled, reconcile]);
 
@@ -214,7 +244,8 @@ export function SyncProvider({ children, storageKey }) {
     [adopt, push, onApiError]
   );
 
-  const value = useMemo(() => ({ status: enabled ? status : "off", conflict, lastSynced, syncNow: reconcile, resolve }), [enabled, status, conflict, lastSynced, reconcile, resolve]);
+  const syncNow = useCallback(() => reconcile(true), [reconcile]);
+  const value = useMemo(() => ({ status: enabled ? status : "off", conflict, lastSynced, syncNow, resolve }), [enabled, status, conflict, lastSynced, syncNow, resolve]);
   return <SyncCtx.Provider value={value}>{children}</SyncCtx.Provider>;
 }
 

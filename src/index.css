@@ -18,22 +18,22 @@
 
   --bg-a: #fbfcff;
   --bg-b: #f3f6fd;
-  --blob1: #b9c8ff;
-  --blob2: #ffd3ea;
-  --blob3: #bdefff;
-  --blob4: #fff0c6;
-  --blob-op: 0.9;
+  --blob1: #8fa6ff;
+  --blob2: #ffb1d9;
+  --blob3: #8fe3ff;
+  --blob4: #ffe29a;
+  --blob-op: 1;
 
-  --glass: rgba(255, 255, 255, 0.34);
-  --sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.18) 46%, rgba(255, 255, 255, 0.36) 100%);
-  --glass-blur: 22px;
-  --glass-strong: rgba(255, 255, 255, 0.8);
-  --glass-inner: rgba(255, 255, 255, 0.5);
+  --glass: rgba(255, 255, 255, 0.2);
+  --sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.1) 42%, rgba(255, 255, 255, 0.26) 78%, rgba(255, 255, 255, 0.42) 100%);
+  --glass-blur: 26px;
+  --glass-strong: rgba(255, 255, 255, 0.58);
+  --glass-inner: rgba(255, 255, 255, 0.32);
   --border: rgba(255, 255, 255, 0.95);
   --line: rgba(15, 23, 42, 0.07);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 1) inset, 0 -1px 0 rgba(255, 255, 255, 0.35) inset, 0 0 0 0.5px rgba(15, 23, 42, 0.05), 0 2px 4px rgba(15, 23, 42, 0.03), 0 18px 44px -14px rgba(60, 80, 160, 0.2);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 1) inset, 1px 0 0 rgba(255, 255, 255, 0.55) inset, -1px 0 0 rgba(255, 255, 255, 0.28) inset, 0 -1px 0 rgba(255, 255, 255, 0.45) inset, 0 0 0 0.5px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04), 0 22px 48px -16px rgba(60, 80, 160, 0.28);
   --shadow-lg: 0 30px 80px -20px rgba(30, 41, 90, 0.35);
-  --input-bg: rgba(255, 255, 255, 0.6);
+  --input-bg: rgba(255, 255, 255, 0.42);
   --seg-bg: rgba(15, 23, 42, 0.06);
   --seg-on: #ffffff;
   --ring-track: rgba(15, 23, 42, 0.07);
@@ -51,7 +51,7 @@
 
 [data-theme="dark"] {
   --sheen: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
-  --glass-blur: 20px;
+  --glass-blur: 24px;
   --text: #f3f5fa;
   --text-2: #aab2c5;
   --text-3: #6b7388;
@@ -62,8 +62,8 @@
   --blob3: #0b7ea8;
   --blob4: #8a5a10;
   --blob-op: 0.45;
-  --glass: rgba(30, 33, 50, 0.55);
-  --glass-strong: rgba(28, 31, 47, 0.88);
+  --glass: rgba(30, 33, 50, 0.42);
+  --glass-strong: rgba(28, 31, 47, 0.72);
   --glass-inner: rgba(255, 255, 255, 0.05);
   --border: rgba(255, 255, 255, 0.1);
   --line: rgba(255, 255, 255, 0.09);
@@ -134,8 +134,8 @@ a { color: inherit; text-decoration: none; }
 /* ─────────── Glass primitives ─────────── */
 .glass, .card {
   background: var(--sheen), var(--glass);
-  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(150%);
-  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 22px)) saturate(195%);
+  backdrop-filter: blur(var(--glass-blur, 22px)) saturate(195%);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
@@ -255,7 +255,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .sheet {
   width: min(580px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: 28px;
-  background: var(--glass-strong); -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  background: var(--glass-strong); -webkit-backdrop-filter: blur(24px) saturate(195%); backdrop-filter: blur(24px) saturate(195%);
   border: 1px solid var(--border); box-shadow: var(--shadow-lg);
 }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 6px; }
@@ -317,7 +317,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .banners:empty { display: none; }
 .banner {
   display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px;
-  background: var(--glass-strong); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  background: var(--glass-strong); -webkit-backdrop-filter: blur(20px) saturate(195%); backdrop-filter: blur(20px) saturate(195%);
   border: 1px solid rgba(255, 159, 10, 0.5); box-shadow: 0 8px 20px -12px rgba(255, 120, 30, 0.55);
 }
 .banner-icon { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--orange), var(--pink)); animation: ring 1.6s ease-in-out infinite; flex: none; }
@@ -327,7 +327,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 
 /* ─────────── Dashboard ─────────── */
 .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.quick { display: flex; align-items: center; gap: 10px; flex: 1; min-width: min(100%, 320px); max-width: 560px; padding: 6px 8px 6px 14px; border-radius: 999px; color: var(--accent); background: var(--sheen), var(--glass); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.quick { display: flex; align-items: center; gap: 10px; flex: 1; min-width: min(100%, 320px); max-width: 560px; padding: 6px 8px 6px 14px; border-radius: 999px; color: var(--accent); background: var(--sheen), var(--glass); -webkit-backdrop-filter: blur(20px) saturate(195%); backdrop-filter: blur(20px) saturate(195%); border: 1px solid var(--border); box-shadow: var(--shadow); }
 .quick input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; color: var(--text); padding: 6px 0; }
 .quick input::placeholder { color: var(--text-3); }
 .welcome { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--accent); }
@@ -474,8 +474,8 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .review-list strong { color: var(--text); }
 
 /* ─────────── Placement ─────────── */
-.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
-.kcol { scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 22px; background: var(--glass-inner); border: 1px solid var(--line); min-height: 160px; }
+.kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px; align-items: stretch; }
+.kcol { min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 22px; background: var(--glass-inner); border: 1px solid var(--line); min-height: 160px; }
 .kcol-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px; }
 .kcol-head i { width: 9px; height: 9px; border-radius: 50%; }
 .kcol-head .muted { margin-left: auto; }
@@ -639,7 +639,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .select-menu {
   position: fixed; z-index: 2000; margin: 0; padding: 6px; list-style: none; overflow-y: auto; border-radius: 18px;
   background: var(--sheen), var(--glass-strong);
-  -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(195%); backdrop-filter: blur(24px) saturate(195%);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 24px 60px -16px rgba(30, 41, 90, 0.35), 0 0 0 0.5px rgba(15, 23, 42, 0.08);
   animation: menu-in 0.14s ease-out;
 }
@@ -671,7 +671,7 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 .auth-card {
   position: relative; z-index: 1; border-radius: 32px; padding: 34px 30px 28px;
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.3) 48%, rgba(255, 255, 255, 0.5) 100%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%); backdrop-filter: blur(28px) saturate(195%);
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 1px 0 #fff inset, 0 -1px 0 rgba(255, 255, 255, 0.4) inset, 0 0 0 0.5px rgba(15, 23, 42, 0.05), 0 40px 90px -28px rgba(50, 70, 160, 0.38);
 }
@@ -680,3 +680,106 @@ input[type="range"] { accent-color: var(--accent); width: 140px; }
 [data-theme="dark"] .auth-wrap { background: linear-gradient(160deg, #0a0c14, #131526); }
 [data-theme="dark"] .auth-card { background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)); border-color: rgba(255, 255, 255, 0.12); }
 [data-theme="dark"] .auth-card .input { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+
+/* ───────────────────────── Dock Liquid Glass pass (original theme, more glassy) ─────────────────────────
+   Material matched to Manoj's iPad dock photo: highly transparent frosted glass, background
+   colour bleeding through, thin bright rim, inner top highlight, soft floating shadow.
+   Layout, colours and identity above are the original live theme, unchanged. */
+
+/* Responsive blur keeps phone/iPad smooth */
+@media (pointer: coarse) { :root { --glass-blur: 18px; } }
+@media (max-width: 640px) { :root { --glass-blur: 14px; } }
+
+/* Floating dock surfaces: sidebar + tab bar get the clearest dock material */
+.sidebar, .tabbar {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.3)), var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 1) inset, 1px 0 0 rgba(255, 255, 255, 0.5) inset, -1px 0 0 rgba(255, 255, 255, 0.3) inset, 0 -1px 0 rgba(255, 255, 255, 0.5) inset, 0 0 0 0.5px rgba(15, 23, 42, 0.06), 0 24px 54px -18px rgba(60, 80, 160, 0.34);
+}
+[data-theme="dark"] .sidebar, [data-theme="dark"] .tabbar {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.07)), var(--glass);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+/* Nested surfaces stay translucent so colour layers through, like icons inside the dock */
+.task, .tt-row, .kcol, .acct, .menu-item:hover, .day-tabs button, .day-chips button {
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+}
+.tile-icon, .banner-icon { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 6px 14px -8px rgba(30, 41, 90, 0.45); }
+.btn-primary, .fab, .nav-item.active { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 -1px 0 rgba(15, 23, 42, 0.12) inset, 0 10px 22px -9px rgba(79, 107, 255, 0.75); }
+.switch i { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(0, 0, 0, 0.3); }
+.sheet { background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.45)), var(--glass); }
+[data-theme="dark"] .sheet { background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)), var(--glass-strong); }
+
+/* ── Functional additions (OTP, loading, animations replacing framer-motion) ── */
+.auth-ok { color: #15803d; }
+[data-theme="dark"] .auth-ok { color: #4ade80; }
+.otp-input { text-align: center; font-size: 26px; font-weight: 700; letter-spacing: 0.45em; padding: 14px 12px 14px calc(12px + 0.45em); font-variant-numeric: tabular-nums; }
+.route-loading { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 180px; }
+.route-loading-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: route-pulse 0.9s ease-in-out infinite; }
+@keyframes route-pulse { 50% { transform: scale(1.5); opacity: 0.45; } }
+.page { animation: page-in 0.28s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.auth-card { animation: auth-in 0.45s cubic-bezier(0.22, 1.2, 0.36, 1); }
+@keyframes auth-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+.sheet-backdrop { animation: fade-in 0.18s ease-out; }
+.sheet { animation: sheet-in 0.32s cubic-bezier(0.22, 1.15, 0.36, 1); }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(48px) scale(0.98); } }
+.check { transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+.check:active { transform: scale(0.85); }
+.check-path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.22s ease, opacity 0.15s; }
+.check.on .check-path { stroke-dashoffset: 0; opacity: 1; }
+.ring-progress { transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.bar-fill { transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.fab { transition: transform 0.15s; }
+.fab:hover { transform: scale(1.05); }
+.fab:active { transform: scale(0.92); }
+
+/* ── UX bug-fix guards ── */
+.switch:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (pointer: coarse) {
+  .icon-btn { width: 38px; height: 38px; }
+  .icon-btn.sm { width: 32px; height: 32px; }
+  .check { width: 30px; height: 30px; }
+  .seg button { padding-top: 9px; padding-bottom: 9px; }
+}
+@media (max-width: 560px) {
+  .set-row > div:last-child { width: 100%; }
+  .set-row .input-sm, .set-row select.input { width: 100%; }
+  .set-row .switch { width: 51px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: rgba(255, 255, 255, 0.94); --glass-strong: #ffffff; --glass-inner: rgba(255, 255, 255, 0.85); --blob-op: 0.35; }
+  [data-theme="dark"] { --glass: rgba(28, 31, 47, 0.96); --glass-strong: #1c1f2f; }
+  .glass, .card, .sidebar, .tabbar, .task, .tt-row, .kcol, .acct { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --text-2: #334155; --text-3: #64748b; --line: rgba(15, 23, 42, 0.22); --glass: rgba(255, 255, 255, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page, .auth-card, .sheet, .sheet-backdrop, .route-loading-dot, .banner-icon, .badge-alert, .task.is-ringing { animation: none; }
+  .ring-progress, .bar-fill, .check-path { transition: none; }
+}
+
+/* ── Glassy navigation tabs (reel option 3, adapted to Ascend's original indigo→violet) ──
+   Clear glass capsule container, glossy saturated active pill with bright rim + glow,
+   icon above label on the tab bar; sidebar keeps original layout with the same pill. */
+.sidebar nav { gap: 5px; padding: 6px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.1) 55%, rgba(255,255,255,0.24)); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 -1px 0 rgba(255,255,255,0.4) inset, 0 14px 30px -20px rgba(60,80,160,0.4); -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); }
+[data-theme="dark"] .sidebar nav { background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.06)); border-color: rgba(255,255,255,0.13); }
+.nav-item { border-radius: 16px; border: 1px solid transparent; }
+.nav-item.active, .tab.active {
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 55%),
+    linear-gradient(150deg, #6d84ff 0%, var(--accent) 38%, var(--accent-2) 100%);
+  border: 1px solid rgba(255,255,255,0.65);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.85) inset, 0 -8px 16px -8px rgba(46,16,101,0.55) inset, 0 0 0 0.5px rgba(79,107,255,0.35), 0 12px 26px -10px rgba(99,102,241,0.8), 0 0 22px -4px rgba(139,92,246,0.55);
+}
+.nav-item.active svg, .tab.active svg { filter: drop-shadow(0 1px 2px rgba(46,16,101,0.45)); }
+.tabbar { border-radius: 32px; padding: 7px; gap: 4px; }
+.tab { border-radius: 24px; border: 1px solid transparent; padding: 8px 0 7px; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,0.9); }
+  [data-theme="dark"] .sidebar nav { background: rgba(28,31,47,0.95); }
+}

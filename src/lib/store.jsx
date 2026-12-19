@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS = {
   intervalMin: 5, // ...once every N minutes
   sound: true,
   notifications: true,
+  classRemindersEnabled: true, // Telegram heads-up before timetable classes
+  classReminderLeadMin: 30, // ...this many minutes before the class starts
   streakThreshold: 80, // % of a day's tasks that must be done for the day to count
   apiBase: "",
 };

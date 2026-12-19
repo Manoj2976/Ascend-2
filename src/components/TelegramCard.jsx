@@ -2,10 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ExternalLink, Send, Unlink } from "lucide-react";
 import { notifyApi } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { useStore } from "../lib/store";
+import Select from "./Select";
 
 // Reminders on your phone even when the app is closed, delivered by a Telegram bot owned by the backend.
 export default function TelegramCard() {
   const { auth, logout } = useAuth();
+  const { state, setSettings } = useStore();
   const token = auth.token;
   const [linked, setLinked] = useState(null); // null = checking
   const [link, setLink] = useState(null); // { deepLink, code, botUsername, expiresInMinutes }
@@ -133,6 +136,39 @@ export default function TelegramCard() {
           </p>
         </div>
       )}
+      <div className="set-row">
+        <div>
+          <strong>Class reminders</strong>
+          <span className="muted small">Telegram heads-up before each timetable class or lab, with its time and place.</span>
+        </div>
+        <button
+          role="switch"
+          aria-checked={state.settings.classRemindersEnabled !== false}
+          aria-label="Class reminders"
+          className={`switch ${state.settings.classRemindersEnabled !== false ? "on" : ""}`}
+          onClick={() => setSettings({ classRemindersEnabled: state.settings.classRemindersEnabled === false })}
+        >
+          <i />
+        </button>
+      </div>
+      <div className="set-row">
+        <div>
+          <strong>Remind me before class</strong>
+          <span className="muted small">How early the class heads-up arrives.</span>
+        </div>
+        <Select
+          className="input input-sm"
+          value={state.settings.classReminderLeadMin || 30}
+          disabled={state.settings.classRemindersEnabled === false}
+          onChange={(e) => setSettings({ classReminderLeadMin: Number(e.target.value) })}
+        >
+          {[5, 10, 15, 30, 45, 60].map((m) => (
+            <option key={m} value={m}>
+              {m} minutes
+            </option>
+          ))}
+        </Select>
+      </div>
       <div className="note">
         <Send size={16} />
         <p>Tick a task with the <strong>Done</strong> button in Telegram and it is marked done here the next time you open the app. If Telegram is on, you can turn off "Notifications" above so you don't get each reminder twice.</p>
