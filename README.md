@@ -89,3 +89,20 @@ src/
   index.css     Royal-blue Liquid Glass theme (light + dark)
 public/         manifest, service worker, icon
 ```
+
+## Email OTP mail relay (`api/mail-relay.js`)
+
+Render's free tier blocks outbound SMTP ports (25/465/587), so the backend
+cannot reach iCloud SMTP directly. Instead it POSTs each OTP email over HTTPS
+to this Vercel Node Function, which sends it via iCloud SMTP
+(`smtp.mail.me.com:587`, STARTTLS) with Nodemailer. Requests must carry an
+HMAC-SHA256 signature (`x-ascend-timestamp` + `x-ascend-signature` over
+`timestamp + "." + rawBody`, 5-minute freshness window) using the shared
+`MAIL_RELAY_SECRET`; the sender address is fixed by server env and payloads
+are strictly validated (`to`/`subject`/`text`/`html` only).
+
+Set these **server-only** variables in Vercel (Production), then redeploy:
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` (Apple
+app-specific password), `MAIL_FROM`, `MAIL_RELAY_SECRET`. On the backend set
+`MAIL_RELAY_URL=https://<this-deployment>/api/mail-relay` and the same
+`MAIL_RELAY_SECRET`. Never commit either secret or send them in chat.
