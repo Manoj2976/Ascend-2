@@ -12,16 +12,29 @@ const MAX_BODY_BYTES = 32_768;
 const MAX_SKEW_SECONDS = 300;
 const EMAIL_RE = /^[^\s@<>()[\]\\.,;:"']+@[^\s@<>()[\]\\.,;:"']+\.[^\s@<>()[\]\\.,;:"']+$/;
 
-export function sign(secret, timestamp, rawBody) {
-  return createHmac('sha256', secret).update(`${timestamp}.`).update(rawBody).digest('hex');
+// HMAC-SHA512 is the current signature scheme; HMAC-SHA256 is accepted only
+// as a legacy fallback while the backend transitions. Both sign the same
+// bytes: `${timestamp}.${rawBody}`, hex-encoded, optionally prefixed with
+// `sha512=` / `sha256=` respectively. Anything else fails closed.
+const SIGNATURE_ALGORITHMS = { sha512: 128, sha256: 64 }; // algorithm -> hex length
+
+export function sign(secret, timestamp, rawBody, algorithm = 'sha512') {
+  if (!Object.hasOwn(SIGNATURE_ALGORITHMS, algorithm)) throw new Error('unsupported signature algorithm');
+  return createHmac(algorithm, secret).update(`${timestamp}.`).update(rawBody).digest('hex');
 }
 
 export function verifySignature(secret, timestamp, rawBody, signature, nowSeconds) {
   if (!secret || !/^\d{10}$/.test(String(timestamp ?? ''))) return false;
-  if (Math.abs(nowSeconds - Number(timestamp)) > MAX_SKEW_SECONDS) return false;
-  const provided = String(signature ?? '').replace(/^sha256=/, '');
-  if (!/^[0-9a-f]{64}$/i.test(provided)) return false;
-  const expected = Buffer.from(sign(secret, timestamp, rawBody), 'hex');
+  if (!Number.isFinite(nowSeconds) || Math.abs(nowSeconds - Number(timestamp)) > MAX_SKEW_SECONDS) return false;
+  const match = /^(?:(sha512|sha256)=)?([0-9a-f]+)$/i.exec(String(signature ?? ''));
+  if (!match) return false;
+  const [, prefix, provided] = match;
+  // A prefix pins the algorithm (and so the exact length); a bare hex
+  // signature is identified by its length. Mismatches are rejected.
+  const algorithm = prefix?.toLowerCase()
+    ?? Object.keys(SIGNATURE_ALGORITHMS).find((name) => SIGNATURE_ALGORITHMS[name] === provided.length);
+  if (!algorithm || provided.length !== SIGNATURE_ALGORITHMS[algorithm]) return false;
+  const expected = Buffer.from(sign(secret, timestamp, rawBody, algorithm), 'hex');
   const actual = Buffer.from(provided, 'hex');
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
