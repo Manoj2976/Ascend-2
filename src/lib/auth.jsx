@@ -4,6 +4,7 @@ import { authApi } from "./api";
 export { authApi };
 import { GUEST_KEY } from "./store";
 import { loginIssuedToken } from "./loginOtp";
+import { tokenExpired, tokenExpiryMs } from "./session";
 
 // status: "out" (show login) | "guest" (local only, no account) | "user" (signed in)
 const KEY = "ascend:auth";
@@ -13,7 +14,7 @@ function loadAuth() {
   try {
     const a = JSON.parse(localStorage.getItem(KEY) || "null");
     if (a?.guest) return { status: "guest" };
-    if (a?.token && a?.email) return { status: "user", token: a.token, email: a.email, name: a.name || "" };
+    if (a?.token && a?.email && !tokenExpired(a.token)) return { status: "user", token: a.token, email: a.email, name: a.name || "" };
   } catch {
     /* corrupted value: fall through to logged out */
   }
@@ -62,6 +63,18 @@ export function AuthProvider({ children }) {
   }, []);
   const continueAsGuest = useCallback(() => setAuth({ status: "guest" }), []);
   const logout = useCallback(() => setAuth({ status: "out" }), []);
+
+  // Sessions last 24 hours: sign out cleanly the moment the token expires
+  // (local data is kept; sync also logs out on any 401 as a backstop).
+  useEffect(() => {
+    if (auth.status !== "user") return;
+    const exp = tokenExpiryMs(auth.token);
+    if (exp === null) return;
+    const ms = exp - Date.now();
+    if (ms <= 0) { logout(); return; }
+    const timer = setTimeout(logout, Math.min(ms, 2_147_483_647));
+    return () => clearTimeout(timer);
+  }, [auth, logout]);
 
   // Each account keeps its own data on this device, so two people (or two accounts) never mix.
   const storageKey = auth.status === "user" ? `${GUEST_KEY}:u:${auth.email.toLowerCase()}` : GUEST_KEY;
