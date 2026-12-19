@@ -1165,3 +1165,16 @@ h3{font-size:16.5px;letter-spacing:-.015em}
 .route-loading::after{background:linear-gradient(90deg,rgba(201,247,216,.45),rgba(255,255,255,.9),rgba(247,236,212,.65),rgba(201,247,216,.45));background-size:220% 100%}
 .brand img{border-radius:9px;box-shadow:0 8px 18px -8px rgba(10,92,56,.65)}
 .auth-brand img{border-radius:12px;box-shadow:0 10px 22px -10px rgba(10,92,56,.65)}
+
+/* ── Holiday ── */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ttr-holiday-bar{display:flex;align-items:center;gap:14px;padding:14px 18px;flex-wrap:wrap}
+.ttr-holiday-icon{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#8a6d1f;background:linear-gradient(150deg,#fdf3d7,#f3dfae);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.ttr-holiday-copy{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.ttr-holiday-copy small{color:var(--text-2);font-size:13px}
+.ttr-holiday-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ttr-holiday-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(232,201,138,.28);border:1px solid rgba(200,160,70,.35)}
+.ttr-holiday-chip button{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:inherit}
+.ttr-holiday-chip button:hover{background:rgba(0,0,0,.08)}
+.ttr-holiday-date input{font:inherit;font-weight:650;padding:9px 12px;border-radius:12px;border:1px solid var(--border,rgba(0,0,0,.12));background:var(--glass-strong);color:inherit}
+@media (max-width:640px){.ttr-holiday-bar{gap:10px}.ttr-holiday-date{flex:1}.ttr-holiday-date input{width:100%}}

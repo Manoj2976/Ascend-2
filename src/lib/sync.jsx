@@ -19,6 +19,7 @@ const hasData = (s) =>
   s.goals.length > 0 ||
   s.applications.length > 0 ||
   s.timetable.length > 0 ||
+  (s.holidays || []).length > 0 ||
   Object.keys(s.journal).length > 0 ||
   Object.keys(s.focus).length > 0 ||
   Object.keys(s.diet.logs || {}).length > 0;
@@ -83,6 +84,7 @@ export function SyncProvider({ children, storageKey }) {
         applications: server.applications || [],
         focus: server.focus || {},
         timetable: server.timetable || [],
+        holidays: server.holidays || [],
         diet: server.diet || undefined,
         settings: { ...stateRef.current.settings, ...(server.settings || {}), apiBase: stateRef.current.settings.apiBase },
       };

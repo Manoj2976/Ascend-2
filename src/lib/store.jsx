@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer } from "react
 import { todayKey } from "./dates";
 import { isUuid, uid } from "./constants";
 import { DEFAULT_DIET, normalizeDiet } from "./diet";
+import { normalizeHolidays, toggleHoliday as toggleHolidayList } from "./timetable";
 
 // Data written before accounts existed lives under this key; it is also the "no account" (guest) store.
 export const GUEST_KEY = "ascend:v1";
@@ -26,6 +27,7 @@ const empty = () => ({
   applications: [],
   focus: {},
   timetable: [],
+  holidays: [],
   diet: DEFAULT_DIET(),
   settings: { ...DEFAULT_SETTINGS },
 });
@@ -61,6 +63,7 @@ const normalizeRaw = (p) => {
     journal: p?.journal && typeof p.journal === "object" ? p.journal : {},
     focus: p?.focus && typeof p.focus === "object" ? p.focus : {},
     timetable: Array.isArray(p?.timetable) ? p.timetable : [],
+    holidays: normalizeHolidays(p?.holidays),
     diet: normalizeDiet(p?.diet),
     settings: { ...DEFAULT_SETTINGS, ...(p?.settings || {}) },
   };
@@ -154,6 +157,8 @@ function reducer(s, a) {
       return { ...s, timetable: s.timetable.map((e) => (e.id === a.id ? { ...e, ...a.patch } : e)) };
     case "tt/delete":
       return { ...s, timetable: s.timetable.filter((e) => e.id !== a.id) };
+    case "tt/holiday-toggle":
+      return { ...s, holidays: toggleHolidayList(s.holidays, a.key) };
 
     // ── Diet ──
     case "diet/addItem":
@@ -238,6 +243,7 @@ export function StoreProvider({ children, storageKey = GUEST_KEY, seedName = "" 
         }),
       updateTimetable: (id, patch) => dispatch({ type: "tt/update", id, patch }),
       deleteTimetable: (id) => dispatch({ type: "tt/delete", id }),
+      toggleHoliday: (key) => dispatch({ type: "tt/holiday-toggle", key }),
 
       addFood: (key, data) => dispatch({ type: "diet/addItem", key, item: { id: uid(), meal: "Breakfast", name: "", kcal: 0, protein: 0, carbs: 0, fat: 0, ...data } }),
       updateFood: (key, id, patch) => dispatch({ type: "diet/updateItem", key, id, patch }),

@@ -1,10 +1,10 @@
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { CalendarDays, Clock, Coffee, MapPin, Navigation, Plus, Route, Sparkles } from "lucide-react";
+import { CalendarDays, Clock, Coffee, MapPin, Navigation, Palmtree, Plus, Route, Sparkles, X } from "lucide-react";
 import PageHeader, { Empty, Page } from "../components/PageHeader";
 import { useStore } from "../lib/store";
 import { useNow, useUI } from "../lib/ui";
-import { DAY_LONG, DAY_ORDER, DAY_SHORT, duration, entriesOn, fmtDur, fromMin, kindColor, nowNext, toMin, weekMinutesByKind } from "../lib/timetable";
-import { fmtTime } from "../lib/dates";
+import { DAY_LONG, DAY_ORDER, DAY_SHORT, duration, entriesOn, fmtDur, fromMin, isHoliday, kindColor, nowNext, toMin, upcomingHolidays, weekMinutesByKind } from "../lib/timetable";
+import { fmtDate, fmtTime, toKey } from "../lib/dates";
 
 /*
  * Concept: "Campus Route" — the week is a glass metro/orbit map.
@@ -109,6 +109,39 @@ const Hero = memo(function Hero({ tt, now, onEdit, onAdd }) {
         )}
       </div>
       <Orbit today={today} nowMin={nowMin} focusId={current?.id} />
+    </section>
+  );
+});
+
+/* Holiday: pick a date, mark/remove. No Telegram class notifications that day. */
+const HolidayBar = memo(function HolidayBar({ holidays, todayKey, onToggle }) {
+  const [date, setDate] = useState(todayKey);
+  const marked = isHoliday(holidays, date);
+  const upcoming = upcomingHolidays(holidays, todayKey);
+  return (
+    <section className="card ttr-holiday-bar" aria-label="Holidays">
+      <span className="ttr-holiday-icon" aria-hidden><Palmtree size={18} /></span>
+      <div className="ttr-holiday-copy">
+        <strong>Holiday</strong>
+        <small>No Telegram class notifications on a marked date.</small>
+        {upcoming.length > 0 && (
+          <span className="ttr-holiday-chips">
+            {upcoming.map((k) => (
+              <span key={k} className="ttr-holiday-chip">
+                {fmtDate(k)}
+                <button type="button" onClick={() => onToggle(k)} aria-label={`Remove holiday on ${fmtDate(k)}`}><X size={12} /></button>
+              </span>
+            ))}
+          </span>
+        )}
+      </div>
+      <label className="ttr-holiday-date">
+        <span className="sr-only">Holiday date</span>
+        <input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
+      </label>
+      <button type="button" className={`btn btn-sm ${marked ? "btn-ghost" : "btn-primary"}`} onClick={() => onToggle(date)}>
+        {marked ? "Remove holiday" : date === todayKey ? "Mark today holiday" : "Mark holiday"}
+      </button>
     </section>
   );
 });
@@ -218,7 +251,7 @@ const WeekMap = memo(function WeekMap({ tt, today, onPickDay, onAdd, onEdit }) {
 });
 
 export default function Timetable() {
-  const { state } = useStore();
+  const { state, toggleHoliday } = useStore();
   const { openTT } = useUI();
   const now = useNow();
   const narrow = useIsNarrow();
@@ -226,6 +259,8 @@ export default function Timetable() {
   const [view, setView] = useState(narrow ? "day" : "week");
   const [day, setDay] = useState(now.getDay());
   const [picked, setPicked] = useState(false);
+  const holidays = state.holidays || [];
+  const todayKey = toKey(now);
   useEffect(() => { if (!picked) setView(narrow ? "day" : "week"); }, [narrow, picked]);
 
   const onAdd = useCallback((d = day, start) => {
@@ -254,6 +289,7 @@ export default function Timetable() {
       />
 
       <Hero tt={tt} now={now} onEdit={onEdit} onAdd={onAdd} />
+      <HolidayBar holidays={holidays} todayKey={todayKey} onToggle={toggleHoliday} />
 
       {tt.length > 0 && (
         <div className="kpi-row" aria-label="Timetable summary">

@@ -1,4 +1,4 @@
-import { pad } from "./dates";
+import { pad } from "./dates.js";
 
 export const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Monday first
 export const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -84,5 +84,20 @@ export function weekMinutesByKind(tt) {
   for (const e of tt) if (e.kind !== "Break") map[e.kind] = (map[e.kind] || 0) + duration(e);
   return KINDS.map((k) => ({ id: k.id, minutes: map[k.id] || 0 })).filter((x) => x.minutes > 0);
 }
+
+// ── Holidays ──
+// Specific calendar dates ("YYYY-MM-DD") with no classes. Stored in synced
+// state as `holidays: []`; old data without the field means no holidays.
+// Class/Lab Telegram reminders are suppressed on these dates (backend checks
+// the same list); personal task reminders are unaffected.
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+export const normalizeHolidays = (list) =>
+  [...new Set((Array.isArray(list) ? list : []).filter((k) => typeof k === "string" && DATE_KEY.test(k)))].sort();
+export const isHoliday = (holidays, key) => normalizeHolidays(holidays).includes(key);
+export const toggleHoliday = (holidays, key) => {
+  const list = normalizeHolidays(holidays);
+  return list.includes(key) ? list.filter((k) => k !== key) : normalizeHolidays([...list, key]);
+};
+export const upcomingHolidays = (holidays, today) => normalizeHolidays(holidays).filter((k) => k >= today);
 
 export const fmtDur = (min) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? ` ${min % 60}m` : ""}` : `${min}m`);
