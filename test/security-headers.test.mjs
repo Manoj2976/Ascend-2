@@ -46,7 +46,9 @@ test("CSP locks down framing/objects but allows the app and its API", () => {
 });
 
 test("service worker cache header and SPA rewrite are preserved", () => {
-  assert.equal(headersFor("/sw.js")["cache-control"], "no-cache");
+  assert.equal(headersFor("/sw.js")["cache-control"], "no-cache, no-store, must-revalidate");
+  assert.equal(headersFor("/index.html")["cache-control"], "no-cache, must-revalidate");
+  assert.equal(headersFor("/assets/(.*)")["cache-control"], "public, max-age=31536000, immutable");
   assert.deepEqual(vercel.rewrites, [
     { source: "/((?!api/).*)", destination: "/index.html" },
   ]);
