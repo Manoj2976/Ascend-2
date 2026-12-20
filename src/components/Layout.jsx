@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   BarChart3,
@@ -38,6 +39,17 @@ export const NAV = [
 ];
 
 export function Background() {
+  // Pause star/twinkle animation while the app is hidden (battery + lag).
+  useEffect(() => {
+    const onVis = () =>
+      document.documentElement.classList.toggle("anim-paused", document.hidden);
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      document.documentElement.classList.remove("anim-paused");
+    };
+  }, []);
   return (
     <div className="bg" aria-hidden="true">
       <span className="blob b1" />

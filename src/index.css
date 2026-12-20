@@ -1909,3 +1909,42 @@ input[type="range"]{accent-color:#f7f7f7}
   .shooting-star{display:none;animation:none}
   .sf-mid,.sf-bright{animation:none}
 }
+
+/* v16 phone header + performance fix.
+   Root cause of missing headers: v14 made .bg an OPAQUE fixed layer with
+   z-index:0. Plain header text (.hero/.page-head) is non-positioned inline
+   content, which paints BELOW positioned z-index:0 layers, so the star
+   background covered every page title. Glass cards survived only because
+   backdrop-filter creates a stacking context that paints above .bg.
+   Fix: background behind everything, content explicitly above it. */
+.bg{z-index:-1;contain:paint}
+.main{position:relative;z-index:1}
+.sidebar{z-index:1}
+.hero,.page-head{position:relative;z-index:1}
+/* Pause star animation while the tab/app is hidden (Layout toggles class) */
+html.anim-paused .bg *,html.anim-paused .bg::before,html.anim-paused .bg::after{animation-play-state:paused!important}
+/* Promote star layers so twinkle/streaks composite instead of repainting */
+.starfield{transform:translateZ(0)}
+/* body background-attachment:fixed repaints on every mobile scroll frame;
+   the fixed .bg layer already provides the backdrop */
+body{background-attachment:scroll}
+@media(max-width:920px){
+  /* Respect notch/status-bar safe area on phones */
+  .main{padding-top:calc(20px + env(safe-area-inset-top))}
+  .auth-wrap{padding-top:calc(24px + env(safe-area-inset-top))}
+}
+@media(max-width:760px){
+  /* Phone performance: 20px backdrop blur over an animated starfield was
+     the main lag source (every streak/twinkle frame re-blurs every card).
+     10px keeps the glass look at a fraction of the cost. */
+  :root,[data-theme="dark"]{--glass-blur:10px;
+    --shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 30px -16px rgba(0,0,0,.7)}
+  .glass,.card,.sidebar,.tabbar,.ttx-card,.ttr-hero,.kpi,.quick,.auth-card,.banner{
+    -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+  .tabbar{-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
+  /* Dense stars stay; the opacity twinkle (full-layer repaint of hundreds
+     of box-shadows) stops on phones */
+  .sf-mid,.sf-bright{animation:none;will-change:auto}
+  /* Cheaper streak glow on phones */
+  .shooting-star::after{box-shadow:0 0 4px 1px rgba(255,255,255,.45)}
+}
