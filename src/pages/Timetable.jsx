@@ -13,7 +13,7 @@ import { fmtDate, fmtTime, toKey } from "../lib/dates";
  * seven route lines whose coloured segments sit at their real time of day.
  * Same data, same add/edit/delete modal, same Telegram reminder behaviour.
  */
-const SUBJECT_COLORS = ["#69d68f", "#a8d8a8", "#e8c98a", "#8fe3ae", "#a9cbb8", "#b7e3b0", "#7fd8b2", "#e8d9b0"];
+const SUBJECT_COLORS = ["#8b93e8", "#a8aec2", "#b7bde0", "#a5b4fc", "#7c86c9", "#c3c8e8", "#93a5fd", "#d9deea"];
 export const subjectColor = (title = "") => {
   let h = 0;
   for (let i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) >>> 0;
@@ -56,7 +56,7 @@ const Orbit = memo(function Orbit({ today, nowMin, focusId }) {
   return (
     <svg className="ttr-orbit" viewBox="0 0 320 170" role="img" aria-label={`Today's route with ${today.length} stations`}>
       <defs>
-        <linearGradient id="ttr-arc" x1="0" x2="1"><stop offset="0" stopColor="#69d68f" /><stop offset="1" stopColor="#e8c98a" /></linearGradient>
+        <linearGradient id="ttr-arc" x1="0" x2="1"><stop offset="0" stopColor="#8b93e8" /><stop offset="1" stopColor="#b7bde0" /></linearGradient>
       </defs>
       <path d="M28 148 A132 118 0 0 1 292 148" fill="none" stroke="url(#ttr-arc)" strokeWidth="7" strokeLinecap="round" opacity=".16" />
       <path d="M28 148 A132 118 0 0 1 292 148" fill="none" stroke="url(#ttr-arc)" strokeWidth="2.5" strokeDasharray="0.1 8" strokeLinecap="round" />
@@ -71,8 +71,8 @@ const Orbit = memo(function Orbit({ today, nowMin, focusId }) {
       })}
       {inDay && (
         <g className="ttr-orb">
-          <circle cx={orb.x} cy={orb.y} r="14" fill="none" stroke="#0f7a45" strokeWidth="2" opacity=".65" />
-          <circle cx={orb.x} cy={orb.y} r="6" fill="#0f7a45" stroke="#fff" strokeWidth="2.5" />
+          <circle cx={orb.x} cy={orb.y} r="14" fill="none" stroke="#818cf8" strokeWidth="2" opacity=".65" />
+          <circle cx={orb.x} cy={orb.y} r="6" fill="#818cf8" stroke="#fff" strokeWidth="2.5" />
         </g>
       )}
       <text x="28" y="166" fontSize="10" fontWeight="700" fill="currentColor" opacity=".55">{fmtTime(fromMin(lo + 20))}</text>
@@ -102,7 +102,7 @@ const Hero = memo(function Hero({ tt, now, onEdit, onAdd }) {
           </button>
         ) : (
           <div className="ttr-focus static">
-            <span className="ttx-avatar lg" style={{ "--c": "#e8c98a" }} aria-hidden><Coffee size={20} /></span>
+            <span className="ttx-avatar lg" style={{ "--c": "#b7bde0" }} aria-hidden><Coffee size={20} /></span>
             <span className="ttx-focus-text"><strong>{today.length ? "Route complete for today 🎉" : "Nothing scheduled today"}</strong><small>Enjoy the breathing room — or plan a study block.</small></span>
             <button type="button" className="btn btn-primary btn-sm" onClick={() => onAdd(now.getDay())}><Plus size={15} /> Add</button>
           </div>

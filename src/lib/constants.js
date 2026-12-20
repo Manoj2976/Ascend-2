@@ -1,12 +1,12 @@
 export const CATEGORIES = [
-  { id: "DSA", color: "#b5c86e" },
-  { id: "Aptitude", color: "#e8c98a" },
-  { id: "Core CS", color: "#7fd8b2" },
-  { id: "Projects", color: "#a8d8a8" },
-  { id: "Communication", color: "#a9cbb8" },
-  { id: "Placement", color: "#7fd8b2" },
-  { id: "Health", color: "#69d68f" },
-  { id: "Personal", color: "#a9cbb8" },
+  { id: "DSA", color: "#969db3" },
+  { id: "Aptitude", color: "#b7bde0" },
+  { id: "Core CS", color: "#93a5fd" },
+  { id: "Projects", color: "#a8aec2" },
+  { id: "Communication", color: "#7c86c9" },
+  { id: "Placement", color: "#93a5fd" },
+  { id: "Health", color: "#8b93e8" },
+  { id: "Personal", color: "#7c86c9" },
 ];
 
 export const catColor = (id) => (CATEGORIES.find((c) => c.id === id) || CATEGORIES[CATEGORIES.length - 1]).color;
@@ -23,11 +23,11 @@ export const MOODS = ["😫", "😕", "😐", "🙂", "🤩"];
 export const APP_STATUSES = ["Wishlist", "Applied", "Online Test", "Interview", "Offer", "Rejected"];
 
 export const STATUS_COLORS = {
-  Wishlist: "#a9cbb8",
-  Applied: "#7fd8b2",
-  "Online Test": "#e8c98a",
-  Interview: "#a8d8a8",
-  Offer: "#69d68f",
+  Wishlist: "#7c86c9",
+  Applied: "#93a5fd",
+  "Online Test": "#b7bde0",
+  Interview: "#a8aec2",
+  Offer: "#8b93e8",
   Rejected: "#ff453a",
 };
 

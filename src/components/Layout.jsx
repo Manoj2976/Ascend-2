@@ -44,6 +44,21 @@ export function Background() {
       <span className="blob b2" />
       <span className="blob b3" />
       <span className="blob b4" />
+      <span className="starfield sf-far" />
+      <span className="starfield sf-mid" />
+      <span className="starfield sf-bright" />
+      <span className="shooting-star ss1" />
+      <span className="shooting-star ss2" />
+      <span className="shooting-star ss3" />
+      <span className="shooting-star ss4" />
+      <span className="shooting-star ss5" />
+      <span className="shooting-star ss6" />
+      <span className="shooting-star ss7" />
+      <span className="shooting-star ss8" />
+      <span className="shooting-star ss9" />
+      <span className="shooting-star ss10" />
+      <span className="shooting-star ss11" />
+      <span className="shooting-star ss12" />
     </div>
   );
 }

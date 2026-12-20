@@ -50,7 +50,7 @@ export default function Targets() {
                     </button>
                   </div>
                   <div className="final-body">
-                    <Ring pct={p} size={110} stroke={12} from="#69d68f" to="#b5c86e">
+                    <Ring pct={p} size={110} stroke={12} from="#8b93e8" to="#969db3">
                       <strong className="big-num">{Math.round(p * 100)}%</strong>
                     </Ring>
                     <div className="stack grow">
@@ -165,7 +165,7 @@ export default function Targets() {
                     </button>
                   </div>
                   <div className="dt big">
-                    <Ring pct={dailyPct(g, today)} size={72} stroke={9} from="#69d68f" to="#7fd8b2">
+                    <Ring pct={dailyPct(g, today)} size={72} stroke={9} from="#8b93e8" to="#93a5fd">
                       <strong>{n}</strong>
                     </Ring>
                     <div className="grow">

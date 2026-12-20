@@ -4,8 +4,8 @@
   "description": "Daily, monthly and final targets with persistent reminders.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eefaf2",
-  "theme_color": "#eefaf2",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
   "icons": [
     {
       "src": "/icon.svg",
