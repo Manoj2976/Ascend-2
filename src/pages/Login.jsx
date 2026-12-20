@@ -125,6 +125,11 @@ export default function Login() {
           <span className="field-label">Password</span>
           <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} show={show} onToggle={() => setShow((s) => !s)} autoComplete="current-password" placeholder="Your password" />
         </label>
+        <div className="auth-row-end">
+          <Link className="link-btn" to="/forgot-password">
+            Forgot password?
+          </Link>
+        </div>
 
         <div className="auth-msg" role="alert" aria-live="assertive">
           {error}

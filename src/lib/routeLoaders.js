@@ -13,6 +13,7 @@ export const routeLoaders = {
   "/more": () => import("../pages/More"),
   "/signup": () => import("../pages/Signup"),
   "/verify-email": () => import("../pages/VerifyEmail"),
+  "/reset-password": () => import("../pages/ResetPassword"),
 };
 
 const pending = new Map();

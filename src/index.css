@@ -2247,3 +2247,8 @@ body{background-attachment:scroll}
 /* v18 sidebar fix: .sidebar also carries .glass, whose white-card rule
    outranked the navy sidebar in light setting (white-on-white nav). */
 .sidebar.glass{background-color:#0c1b48;background-image:linear-gradient(165deg,rgba(98,167,234,.35),rgba(98,167,234,.12) 55%,rgba(98,167,234,.22));border:1px solid rgba(255,255,255,.35);color:#ffffff}
+
+/* Password reset (2026-12-20) */
+.auth-row-end{display:flex;justify-content:flex-end;margin-top:-6px}
+.auth-row-end .link-btn{font-size:13.5px}
+.reset-code-input{letter-spacing:.35em;font-size:20px;font-weight:700;text-align:center}

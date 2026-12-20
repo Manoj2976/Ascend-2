@@ -31,6 +31,7 @@ const Settings = lazy(routeLoaders["/settings"]);
 const More = lazy(routeLoaders["/more"]);
 const Signup = lazy(routeLoaders["/signup"]);
 const VerifyEmail = lazy(routeLoaders["/verify-email"]);
+const ResetPassword = lazy(routeLoaders["/reset-password"]);
 
 const RouteFallback = () => (
   <div className="card route-loading" role="status" aria-label="Loading">
@@ -103,6 +104,8 @@ function Shell() {
           <Route path="/login" element={<Navigate to="/" replace />} />
           <Route path="/signup" element={<Navigate to="/" replace />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/reset-password" element={<Navigate to="/" replace />} />
+          <Route path="/forgot-password" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
@@ -128,6 +131,8 @@ function AuthRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/verify-email" element={<VerifyEmail />} />
+      <Route path="/forgot-password" element={<ResetPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
     </Suspense>
@@ -137,8 +142,11 @@ function AuthRoutes() {
 function Root() {
   const { auth, storageKey } = useAuth();
   const { pathname } = useLocation();
-  // Verification links work whether or not this browser is signed in.
-  if (pathname === "/verify-email") return <AuthRoutes />;
+  // Verification / password-reset links work whether or not this browser
+  // is signed in (a reset also invalidates that signed-in session).
+  if (pathname === "/verify-email" || pathname === "/reset-password" || pathname === "/forgot-password") {
+    return <AuthRoutes />;
+  }
   if (auth.status === "out") return <AuthRoutes />;
   // key: switching accounts remounts the store so it loads that account's data
   return (

@@ -59,6 +59,10 @@ export const authApi = {
   register: (name, email, password) => request("/api/auth/register", { method: "POST", body: { name, email, password } }),
   verifyEmail: (payload) => request("/api/auth/verify-email", { method: "POST", body: typeof payload === "string" ? { token: payload } : payload }),
   resendVerification: (email) => request("/api/auth/resend-verification", { method: "POST", body: { email } }),
+  // Forgot password: generic response either way (no account enumeration).
+  forgotPassword: (email) => request("/api/auth/forgot-password", { method: "POST", body: { email } }),
+  // Redeem reset code/link + new password. No token is issued; sign in after.
+  resetPassword: (payload) => request("/api/auth/reset-password", { method: "POST", body: payload }),
 };
 
 export const stateApi = {
