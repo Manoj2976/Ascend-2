@@ -1309,10 +1309,10 @@ h3{font-size:16.5px;letter-spacing:-.015em}
   --input-bg:rgba(255,255,255,.06);--seg-bg:rgba(255,255,255,.07);--seg-on:rgba(255,255,255,.16);
   --ring-track:rgba(255,255,255,.09);--check-border:rgba(255,255,255,.32);
   --heat-0:rgba(255,255,255,.07);--heat-1:#1c1a42;--heat-2:#2b2364;--heat-3:#4c4a9e;--heat-4:#8b93e8;
-  color-scheme:dark;
+  color-scheme:light;
 }
 html{background:#03050a}
-body{background:radial-gradient(120% 62% at 50% 118%,#2b2364 0%,#211b4e 34%,rgba(33,27,78,0) 68%),linear-gradient(180deg,#03050a 0%,#070a12 55%,#05070f 100%) fixed;color:var(--text)}
+body{background:radial-gradient(120% 62% at 50% 118%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 68%),linear-gradient(180deg,#62a7ea,#8fc2f2 55%,#c4e0fb);color:var(--text)}
 h1{color:#ffffff;font-weight:800;letter-spacing:-.04em}
 ::selection{background:rgba(139,147,232,.45);color:#fff}
 :focus-visible{outline:3px solid rgba(165,180,252,.75);outline-offset:2px}
@@ -1321,7 +1321,7 @@ h1{color:#ffffff;font-weight:800;letter-spacing:-.04em}
 .muted{color:var(--text-2)}
 
 /* Background: pin-star field + planetary horizon glow, stars behind content */
-.bg{background:radial-gradient(115% 58% at 50% 116%,rgba(43,35,100,.95) 0%,rgba(33,27,78,.55) 38%,rgba(33,27,78,0) 70%),linear-gradient(180deg,#03050a,#070a12 60%,#05070f)}
+.bg{background:radial-gradient(115% 58% at 50% 116%,rgba(255,255,255,.6) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#62a7ea,#8fc2f2 58%,#c4e0fb)}
 .bg::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
   background-image:
     radial-gradient(1.5px 1.5px at 8% 14%,rgba(255,255,255,.9),transparent 60%),
@@ -1474,7 +1474,7 @@ input[type="range"]{accent-color:#f7f7f7}
 .ttx-strip{background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .ttx-strip button{background:transparent;color:#a8aec2}
 .ttx-strip button:hover{background:rgba(255,255,255,.08)}
-.ttx-strip button.today{color:#ffffff}
+.ttx-strip button.today{color:#0c1b48}
 .ttr-route::before{background:linear-gradient(180deg,#d9deea,#2b2364);opacity:.4}
 .ttr-route::after{background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 5px,transparent 5px 13px)}
 .ttr-node{background:#0d1020;color:#ffffff;border:2px solid color-mix(in srgb,var(--c) 70%,#fff);
@@ -1530,360 +1530,360 @@ input[type="range"]{accent-color:#f7f7f7}
    352 pin stars via 3 box-shadow layers (static paint, cheap) + 12 streaks. */
 .starfield{position:absolute;top:0;left:0;border-radius:50%;pointer-events:none}
 .sf-far{width:1px;height:1px;opacity:.85;box-shadow:
-    10.7vw 70.3vh #d9deea6b,
-    94.0vw 27.1vh #ffffff80,
-    73.4vw 65.8vh #ffffff80,
-    68.4vw 39.7vh #d9deea6b,
-    11.8vw 22.3vh #a5b4fc66,
-    35.8vw 26.0vh #d9deea6b,
-    63.2vw 15.0vh #d9deea6b,
-    66.4vw 16.5vh #d9deea6b,
-    12.3vw 33.7vh #ffffff80,
-    20.4vw 97.8vh #ffffff80,
-    99.0vw 43.9vh #d9deea6b,
-    87.3vw 68.7vh #ffffff80,
-    58.9vw 63.4vh #ffffff80,
-    9.5vw 87.5vh #ffffff80,
-    19.4vw 45.3vh #ffffff80,
-    79.8vw 50.0vh #ffffff80,
-    81.8vw 9.0vh #ffffff80,
-    2.8vw 74.0vh #ffffff80,
-    52.6vw 9.3vh #ffffff80,
-    68.5vw 53.5vh #ffffff80,
-    48.5vw 43.7vh #d9deea6b,
-    9.5vw 47.5vh #ffffff80,
-    86.5vw 93.9vh #ffffff80,
-    14.3vw 70.3vh #d9deea6b,
-    1.9vw 70.5vh #a5b4fc66,
-    42.3vw 34.7vh #d9deea6b,
-    93.9vw 26.4vh #ffffff80,
-    18.9vw 62.8vh #ffffff80,
-    25.6vw 38.8vh #ffffff80,
-    31.2vw 98.3vh #d9deea6b,
-    28.3vw 93.6vh #ffffff80,
-    25.2vw 3.5vh #ffffff80,
-    19.9vw 23.0vh #a5b4fc66,
-    26.5vw 24.9vh #d9deea6b,
-    91.7vw 29.1vh #d9deea6b,
-    36.9vw 56.1vh #d9deea6b,
-    94.2vw 75.7vh #ffffff80,
-    84.1vw 36.6vh #ffffff80,
-    96.0vw 54.6vh #d9deea6b,
-    31.4vw 91.5vh #d9deea6b,
-    24.7vw 93.4vh #ffffff80,
-    33.9vw 26.3vh #ffffff80,
-    20.1vw 69.2vh #ffffff80,
-    25.9vw 44.7vh #ffffff80,
-    38.1vw 78.5vh #ffffff80,
-    36.9vw 42.5vh #ffffff80,
-    22.2vw 14.6vh #d9deea6b,
-    14.7vw 66.8vh #ffffff80,
-    64.7vw 65.7vh #ffffff80,
-    93.3vw 65.7vh #d9deea6b,
-    4.6vw 40.7vh #ffffff80,
-    47.0vw 93.3vh #a5b4fc66,
-    6.2vw 68.0vh #a5b4fc66,
-    54.2vw 9.7vh #a5b4fc66,
-    42.6vw 98.1vh #a5b4fc66,
-    82.9vw 93.1vh #ffffff80,
-    79.4vw 30.5vh #ffffff80,
-    37.9vw 58.9vh #ffffff80,
-    45.0vw 78.4vh #ffffff80,
-    52.8vw 29.6vh #a5b4fc66,
-    24.8vw 68.1vh #d9deea6b,
-    0.1vw 99.6vh #ffffff80,
-    98.9vw 92.8vh #a5b4fc66,
-    85.5vw 39.8vh #ffffff80,
-    34.6vw 93.6vh #ffffff80,
-    13.7vw 95.6vh #d9deea6b,
-    70.6vw 96.8vh #ffffff80,
-    83.5vw 44.3vh #a5b4fc66,
-    7.0vw 43.8vh #d9deea6b,
-    79.4vw 42.3vh #d9deea6b,
-    96.8vw 41.9vh #ffffff80,
-    3.0vw 86.2vh #ffffff80,
-    38.8vw 52.0vh #ffffff80,
-    22.2vw 23.6vh #ffffff80,
-    86.0vw 24.7vh #ffffff80,
-    86.7vw 55.8vh #ffffff80,
-    67.5vw 68.6vh #d9deea6b,
-    77.5vw 42.4vh #ffffff80,
-    74.4vw 62.5vh #d9deea6b,
-    18.4vw 37.3vh #d9deea6b,
-    38.5vw 60.2vh #ffffff80,
-    75.5vw 34.8vh #ffffff80,
-    82.8vw 31.1vh #ffffff80,
-    63.7vw 13.3vh #a5b4fc66,
-    27.5vw 90.4vh #ffffff80,
-    15.4vw 52.1vh #d9deea6b,
-    48.6vw 63.5vh #ffffff80,
-    95.9vw 17.4vh #d9deea6b,
-    2.4vw 50.7vh #ffffff80,
-    13.2vw 58.8vh #a5b4fc66,
-    30.9vw 40.3vh #ffffff80,
-    60.5vw 35.0vh #ffffff80,
-    85.3vw 55.6vh #ffffff80,
-    81.8vw 99.9vh #ffffff80,
-    1.5vw 30.5vh #a5b4fc66,
-    17.2vw 19.9vh #d9deea6b,
-    11.4vw 84.9vh #ffffff80,
-    38.8vw 59.4vh #ffffff80,
-    77.5vw 43.8vh #d9deea6b,
-    76.4vw 7.7vh #d9deea6b,
-    82.1vw 24.2vh #d9deea6b,
-    20.6vw 53.9vh #d9deea6b,
-    37.7vw 53.3vh #ffffff80,
-    86.3vw 62.6vh #d9deea6b,
-    8.1vw 74.5vh #ffffff80,
-    55.6vw 23.1vh #a5b4fc66,
-    10.6vw 47.3vh #ffffff80,
-    38.6vw 6.5vh #d9deea6b,
-    97.2vw 36.1vh #a5b4fc66,
-    33.9vw 27.3vh #ffffff80,
-    97.3vw 77.9vh #d9deea6b,
-    4.0vw 45.1vh #ffffff80,
-    6.2vw 37.6vh #ffffff80,
-    10.4vw 51.2vh #d9deea6b,
-    92.6vw 91.6vh #ffffff80,
-    17.8vw 96.4vh #ffffff80,
-    34.3vw 82.4vh #d9deea6b,
-    95.2vw 70.1vh #a5b4fc66,
-    15.3vw 94.3vh #ffffff80,
-    69.7vw 30.1vh #ffffff80,
-    29.7vw 17.0vh #a5b4fc66,
-    11.9vw 24.3vh #d9deea6b,
-    20.5vw 21.4vh #ffffff80,
-    23.4vw 1.0vh #d9deea6b,
-    65.9vw 31.0vh #a5b4fc66,
-    55.9vw 22.0vh #a5b4fc66,
-    23.0vw 81.0vh #d9deea6b,
-    0.3vw 84.7vh #ffffff80,
-    50.2vw 94.6vh #ffffff80,
-    24.2vw 4.9vh #a5b4fc66,
-    45.5vw 71.1vh #d9deea6b,
-    98.0vw 93.6vh #a5b4fc66,
-    50.4vw 91.0vh #ffffff80,
-    12.4vw 63.9vh #ffffff80,
-    97.2vw 32.5vh #ffffff80,
-    29.1vw 32.3vh #ffffff80,
-    80.1vw 1.4vh #ffffff80,
-    24.7vw 95.9vh #ffffff80,
-    44.4vw 93.7vh #ffffff80,
-    38.5vw 39.9vh #ffffff80,
-    70.4vw 28.7vh #ffffff80,
-    57.2vw 76.7vh #d9deea6b,
-    48.1vw 95.0vh #a5b4fc66,
-    93.8vw 71.4vh #ffffff80,
-    36.0vw 86.0vh #ffffff80,
-    74.8vw 38.8vh #ffffff80,
-    1.8vw 73.0vh #ffffff80,
-    49.4vw 72.6vh #d9deea6b,
-    94.5vw 66.4vh #ffffff80,
-    92.9vw 5.4vh #ffffff80,
-    92.5vw 84.5vh #d9deea6b,
-    86.8vw 17.7vh #ffffff80,
-    29.7vw 93.0vh #ffffff80,
-    32.5vw 50.8vh #ffffff80,
-    87.1vw 10.7vh #ffffff80,
-    99.7vw 1.2vh #ffffff80,
-    40.8vw 88.0vh #ffffff80,
-    57.0vw 80.5vh #d9deea6b,
-    83.1vw 1.6vh #ffffff80,
-    2.1vw 85.3vh #ffffff80,
-    9.5vw 42.9vh #d9deea6b,
-    1.4vw 64.0vh #ffffff80,
-    32.3vw 4.2vh #d9deea6b,
-    83.1vw 77.0vh #ffffff80,
-    25.0vw 96.2vh #d9deea6b,
-    96.9vw 41.5vh #a5b4fc66,
-    67.7vw 78.6vh #ffffff80,
-    78.4vw 49.9vh #ffffff80,
-    47.8vw 4.1vh #d9deea6b,
-    33.5vw 18.1vh #d9deea6b,
-    52.6vw 31.6vh #a5b4fc66,
-    93.8vw 42.5vh #ffffff80,
-    0.0vw 35.7vh #a5b4fc66,
-    51.0vw 99.4vh #ffffff80,
-    1.7vw 6.2vh #ffffff80,
-    75.5vw 98.8vh #d9deea6b,
-    60.5vw 38.1vh #ffffff80,
-    13.0vw 39.7vh #ffffff80,
-    81.0vw 53.8vh #ffffff80,
-    85.2vw 30.0vh #a5b4fc66}
+    10.7vw 70.3vh #ffffff59,
+    94.0vw 27.1vh #ffffff66,
+    73.4vw 65.8vh #ffffff66,
+    68.4vw 39.7vh #ffffff59,
+    11.8vw 22.3vh #ffffff4d,
+    35.8vw 26.0vh #ffffff59,
+    63.2vw 15.0vh #ffffff59,
+    66.4vw 16.5vh #ffffff59,
+    12.3vw 33.7vh #ffffff66,
+    20.4vw 97.8vh #ffffff66,
+    99.0vw 43.9vh #ffffff59,
+    87.3vw 68.7vh #ffffff66,
+    58.9vw 63.4vh #ffffff66,
+    9.5vw 87.5vh #ffffff66,
+    19.4vw 45.3vh #ffffff66,
+    79.8vw 50.0vh #ffffff66,
+    81.8vw 9.0vh #ffffff66,
+    2.8vw 74.0vh #ffffff66,
+    52.6vw 9.3vh #ffffff66,
+    68.5vw 53.5vh #ffffff66,
+    48.5vw 43.7vh #ffffff59,
+    9.5vw 47.5vh #ffffff66,
+    86.5vw 93.9vh #ffffff66,
+    14.3vw 70.3vh #ffffff59,
+    1.9vw 70.5vh #ffffff4d,
+    42.3vw 34.7vh #ffffff59,
+    93.9vw 26.4vh #ffffff66,
+    18.9vw 62.8vh #ffffff66,
+    25.6vw 38.8vh #ffffff66,
+    31.2vw 98.3vh #ffffff59,
+    28.3vw 93.6vh #ffffff66,
+    25.2vw 3.5vh #ffffff66,
+    19.9vw 23.0vh #ffffff4d,
+    26.5vw 24.9vh #ffffff59,
+    91.7vw 29.1vh #ffffff59,
+    36.9vw 56.1vh #ffffff59,
+    94.2vw 75.7vh #ffffff66,
+    84.1vw 36.6vh #ffffff66,
+    96.0vw 54.6vh #ffffff59,
+    31.4vw 91.5vh #ffffff59,
+    24.7vw 93.4vh #ffffff66,
+    33.9vw 26.3vh #ffffff66,
+    20.1vw 69.2vh #ffffff66,
+    25.9vw 44.7vh #ffffff66,
+    38.1vw 78.5vh #ffffff66,
+    36.9vw 42.5vh #ffffff66,
+    22.2vw 14.6vh #ffffff59,
+    14.7vw 66.8vh #ffffff66,
+    64.7vw 65.7vh #ffffff66,
+    93.3vw 65.7vh #ffffff59,
+    4.6vw 40.7vh #ffffff66,
+    47.0vw 93.3vh #ffffff4d,
+    6.2vw 68.0vh #ffffff4d,
+    54.2vw 9.7vh #ffffff4d,
+    42.6vw 98.1vh #ffffff4d,
+    82.9vw 93.1vh #ffffff66,
+    79.4vw 30.5vh #ffffff66,
+    37.9vw 58.9vh #ffffff66,
+    45.0vw 78.4vh #ffffff66,
+    52.8vw 29.6vh #ffffff4d,
+    24.8vw 68.1vh #ffffff59,
+    0.1vw 99.6vh #ffffff66,
+    98.9vw 92.8vh #ffffff4d,
+    85.5vw 39.8vh #ffffff66,
+    34.6vw 93.6vh #ffffff66,
+    13.7vw 95.6vh #ffffff59,
+    70.6vw 96.8vh #ffffff66,
+    83.5vw 44.3vh #ffffff4d,
+    7.0vw 43.8vh #ffffff59,
+    79.4vw 42.3vh #ffffff59,
+    96.8vw 41.9vh #ffffff66,
+    3.0vw 86.2vh #ffffff66,
+    38.8vw 52.0vh #ffffff66,
+    22.2vw 23.6vh #ffffff66,
+    86.0vw 24.7vh #ffffff66,
+    86.7vw 55.8vh #ffffff66,
+    67.5vw 68.6vh #ffffff59,
+    77.5vw 42.4vh #ffffff66,
+    74.4vw 62.5vh #ffffff59,
+    18.4vw 37.3vh #ffffff59,
+    38.5vw 60.2vh #ffffff66,
+    75.5vw 34.8vh #ffffff66,
+    82.8vw 31.1vh #ffffff66,
+    63.7vw 13.3vh #ffffff4d,
+    27.5vw 90.4vh #ffffff66,
+    15.4vw 52.1vh #ffffff59,
+    48.6vw 63.5vh #ffffff66,
+    95.9vw 17.4vh #ffffff59,
+    2.4vw 50.7vh #ffffff66,
+    13.2vw 58.8vh #ffffff4d,
+    30.9vw 40.3vh #ffffff66,
+    60.5vw 35.0vh #ffffff66,
+    85.3vw 55.6vh #ffffff66,
+    81.8vw 99.9vh #ffffff66,
+    1.5vw 30.5vh #ffffff4d,
+    17.2vw 19.9vh #ffffff59,
+    11.4vw 84.9vh #ffffff66,
+    38.8vw 59.4vh #ffffff66,
+    77.5vw 43.8vh #ffffff59,
+    76.4vw 7.7vh #ffffff59,
+    82.1vw 24.2vh #ffffff59,
+    20.6vw 53.9vh #ffffff59,
+    37.7vw 53.3vh #ffffff66,
+    86.3vw 62.6vh #ffffff59,
+    8.1vw 74.5vh #ffffff66,
+    55.6vw 23.1vh #ffffff4d,
+    10.6vw 47.3vh #ffffff66,
+    38.6vw 6.5vh #ffffff59,
+    97.2vw 36.1vh #ffffff4d,
+    33.9vw 27.3vh #ffffff66,
+    97.3vw 77.9vh #ffffff59,
+    4.0vw 45.1vh #ffffff66,
+    6.2vw 37.6vh #ffffff66,
+    10.4vw 51.2vh #ffffff59,
+    92.6vw 91.6vh #ffffff66,
+    17.8vw 96.4vh #ffffff66,
+    34.3vw 82.4vh #ffffff59,
+    95.2vw 70.1vh #ffffff4d,
+    15.3vw 94.3vh #ffffff66,
+    69.7vw 30.1vh #ffffff66,
+    29.7vw 17.0vh #ffffff4d,
+    11.9vw 24.3vh #ffffff59,
+    20.5vw 21.4vh #ffffff66,
+    23.4vw 1.0vh #ffffff59,
+    65.9vw 31.0vh #ffffff4d,
+    55.9vw 22.0vh #ffffff4d,
+    23.0vw 81.0vh #ffffff59,
+    0.3vw 84.7vh #ffffff66,
+    50.2vw 94.6vh #ffffff66,
+    24.2vw 4.9vh #ffffff4d,
+    45.5vw 71.1vh #ffffff59,
+    98.0vw 93.6vh #ffffff4d,
+    50.4vw 91.0vh #ffffff66,
+    12.4vw 63.9vh #ffffff66,
+    97.2vw 32.5vh #ffffff66,
+    29.1vw 32.3vh #ffffff66,
+    80.1vw 1.4vh #ffffff66,
+    24.7vw 95.9vh #ffffff66,
+    44.4vw 93.7vh #ffffff66,
+    38.5vw 39.9vh #ffffff66,
+    70.4vw 28.7vh #ffffff66,
+    57.2vw 76.7vh #ffffff59,
+    48.1vw 95.0vh #ffffff4d,
+    93.8vw 71.4vh #ffffff66,
+    36.0vw 86.0vh #ffffff66,
+    74.8vw 38.8vh #ffffff66,
+    1.8vw 73.0vh #ffffff66,
+    49.4vw 72.6vh #ffffff59,
+    94.5vw 66.4vh #ffffff66,
+    92.9vw 5.4vh #ffffff66,
+    92.5vw 84.5vh #ffffff59,
+    86.8vw 17.7vh #ffffff66,
+    29.7vw 93.0vh #ffffff66,
+    32.5vw 50.8vh #ffffff66,
+    87.1vw 10.7vh #ffffff66,
+    99.7vw 1.2vh #ffffff66,
+    40.8vw 88.0vh #ffffff66,
+    57.0vw 80.5vh #ffffff59,
+    83.1vw 1.6vh #ffffff66,
+    2.1vw 85.3vh #ffffff66,
+    9.5vw 42.9vh #ffffff59,
+    1.4vw 64.0vh #ffffff66,
+    32.3vw 4.2vh #ffffff59,
+    83.1vw 77.0vh #ffffff66,
+    25.0vw 96.2vh #ffffff59,
+    96.9vw 41.5vh #ffffff4d,
+    67.7vw 78.6vh #ffffff66,
+    78.4vw 49.9vh #ffffff66,
+    47.8vw 4.1vh #ffffff59,
+    33.5vw 18.1vh #ffffff59,
+    52.6vw 31.6vh #ffffff4d,
+    93.8vw 42.5vh #ffffff66,
+    0.0vw 35.7vh #ffffff4d,
+    51.0vw 99.4vh #ffffff66,
+    1.7vw 6.2vh #ffffff66,
+    75.5vw 98.8vh #ffffff59,
+    60.5vw 38.1vh #ffffff66,
+    13.0vw 39.7vh #ffffff66,
+    81.0vw 53.8vh #ffffff66,
+    85.2vw 30.0vh #ffffff4d}
 .sf-mid{width:1.5px;height:1.5px;opacity:.9;will-change:opacity;animation:star-twinkle 5.2s ease-in-out infinite alternate;box-shadow:
-    84.4vw 67.0vh #ffffffb8,
-    8.4vw 74.6vh #ffffffb8,
-    75.4vw 89.9vh #ffffffb8,
-    6.4vw 36.9vh #d9deea9e,
-    67.4vw 26.1vh #ffffffb8,
-    62.1vw 30.4vh #ffffffb8,
-    47.9vw 0.1vh #ffffffb8,
-    13.1vw 97.0vh #d9deea9e,
-    19.7vw 24.4vh #ffffffb8,
-    54.6vw 41.1vh #d9deea9e,
-    78.1vw 3.2vh #ffffffb8,
-    74.9vw 18.9vh #ffffffb8,
-    64.2vw 6.5vh #b7bde094,
-    5.2vw 35.5vh #ffffffb8,
-    0.5vw 5.2vh #b7bde094,
-    90.4vw 19.3vh #d9deea9e,
-    61.2vw 9.0vh #ffffffb8,
-    23.4vw 28.3vh #ffffffb8,
-    85.7vw 49.4vh #ffffffb8,
-    16.1vw 29.0vh #ffffffb8,
-    36.7vw 27.9vh #ffffffb8,
-    0.1vw 48.9vh #ffffffb8,
-    78.0vw 1.1vh #ffffffb8,
-    60.5vw 29.1vh #ffffffb8,
-    87.7vw 18.0vh #d9deea9e,
-    31.7vw 22.0vh #b7bde094,
-    47.9vw 46.6vh #ffffffb8,
-    13.7vw 61.8vh #ffffffb8,
-    33.5vw 47.6vh #b7bde094,
-    71.1vw 39.1vh #d9deea9e,
-    58.9vw 84.1vh #d9deea9e,
-    22.5vw 38.4vh #ffffffb8,
-    37.6vw 28.1vh #d9deea9e,
-    3.7vw 36.6vh #ffffffb8,
-    58.6vw 13.5vh #d9deea9e,
-    27.0vw 87.7vh #ffffffb8,
-    38.8vw 54.7vh #ffffffb8,
-    19.3vw 58.0vh #d9deea9e,
-    68.1vw 18.5vh #d9deea9e,
-    88.1vw 60.1vh #b7bde094,
-    76.5vw 53.3vh #b7bde094,
-    48.5vw 52.8vh #ffffffb8,
-    97.4vw 45.0vh #d9deea9e,
-    44.1vw 72.8vh #ffffffb8,
-    90.5vw 34.8vh #d9deea9e,
-    57.6vw 96.0vh #b7bde094,
-    34.3vw 2.8vh #ffffffb8,
-    5.1vw 93.7vh #ffffffb8,
-    66.9vw 39.0vh #b7bde094,
-    55.2vw 25.6vh #ffffffb8,
-    38.6vw 66.2vh #ffffffb8,
-    15.6vw 65.4vh #d9deea9e,
-    72.2vw 15.7vh #d9deea9e,
-    38.7vw 40.3vh #b7bde094,
-    50.7vw 35.1vh #d9deea9e,
-    82.6vw 10.5vh #d9deea9e,
-    30.5vw 86.2vh #d9deea9e,
-    4.2vw 55.7vh #b7bde094,
-    91.1vw 5.0vh #ffffffb8,
-    47.6vw 51.0vh #ffffffb8,
-    9.6vw 97.5vh #ffffffb8,
-    58.1vw 35.8vh #ffffffb8,
-    22.7vw 57.7vh #d9deea9e,
-    16.3vw 0.8vh #ffffffb8,
-    24.2vw 49.7vh #ffffffb8,
-    1.3vw 42.0vh #ffffffb8,
-    54.2vw 64.8vh #d9deea9e,
-    20.2vw 30.1vh #d9deea9e,
-    55.0vw 69.7vh #ffffffb8,
-    68.1vw 51.6vh #d9deea9e,
-    57.5vw 86.6vh #b7bde094,
-    7.9vw 8.0vh #b7bde094,
-    68.6vw 14.3vh #b7bde094,
-    14.2vw 50.8vh #ffffffb8,
-    79.7vw 5.6vh #ffffffb8,
-    84.2vw 90.1vh #ffffffb8,
-    93.4vw 12.6vh #ffffffb8,
-    78.1vw 29.2vh #ffffffb8,
-    79.1vw 50.7vh #b7bde094,
-    51.7vw 65.5vh #ffffffb8,
-    25.3vw 35.6vh #ffffffb8,
-    39.3vw 17.1vh #ffffffb8,
-    2.6vw 81.6vh #d9deea9e,
-    51.7vw 13.1vh #ffffffb8,
-    26.6vw 58.3vh #d9deea9e,
-    34.2vw 30.8vh #ffffffb8,
-    21.5vw 78.8vh #ffffffb8,
-    29.8vw 9.3vh #b7bde094,
-    12.9vw 39.2vh #b7bde094,
-    94.3vw 93.4vh #ffffffb8,
-    97.7vw 37.0vh #ffffffb8,
-    99.8vw 37.9vh #d9deea9e,
-    54.5vw 52.9vh #ffffffb8,
-    36.4vw 56.5vh #ffffffb8,
-    42.1vw 99.2vh #d9deea9e,
-    74.3vw 34.1vh #ffffffb8,
-    38.1vw 22.4vh #b7bde094,
-    20.4vw 84.8vh #d9deea9e,
-    24.1vw 43.9vh #ffffffb8,
-    61.6vw 8.0vh #d9deea9e,
-    3.0vw 29.0vh #ffffffb8,
-    18.8vw 22.5vh #d9deea9e,
-    83.6vw 56.1vh #d9deea9e,
-    27.7vw 14.5vh #b7bde094,
-    90.5vw 43.2vh #b7bde094,
-    32.1vw 5.3vh #ffffffb8,
-    47.2vw 55.2vh #ffffffb8,
-    15.6vw 92.0vh #ffffffb8,
-    20.2vw 4.8vh #ffffffb8,
-    14.7vw 46.1vh #b7bde094,
-    50.3vw 11.1vh #ffffffb8,
-    28.5vw 99.4vh #d9deea9e,
-    21.6vw 82.3vh #ffffffb8,
-    61.4vw 36.7vh #d9deea9e,
-    54.0vw 77.0vh #ffffffb8,
-    0.2vw 2.1vh #d9deea9e,
-    5.4vw 2.2vh #ffffffb8,
-    3.8vw 24.3vh #d9deea9e,
-    6.6vw 76.8vh #d9deea9e,
-    86.9vw 9.5vh #d9deea9e}
+    84.4vw 67.0vh #ffffff8c,
+    8.4vw 74.6vh #ffffff8c,
+    75.4vw 89.9vh #ffffff8c,
+    6.4vw 36.9vh #ffffff73,
+    67.4vw 26.1vh #ffffff8c,
+    62.1vw 30.4vh #ffffff8c,
+    47.9vw 0.1vh #ffffff8c,
+    13.1vw 97.0vh #ffffff73,
+    19.7vw 24.4vh #ffffff8c,
+    54.6vw 41.1vh #ffffff73,
+    78.1vw 3.2vh #ffffff8c,
+    74.9vw 18.9vh #ffffff8c,
+    64.2vw 6.5vh #ffffff66,
+    5.2vw 35.5vh #ffffff8c,
+    0.5vw 5.2vh #ffffff66,
+    90.4vw 19.3vh #ffffff73,
+    61.2vw 9.0vh #ffffff8c,
+    23.4vw 28.3vh #ffffff8c,
+    85.7vw 49.4vh #ffffff8c,
+    16.1vw 29.0vh #ffffff8c,
+    36.7vw 27.9vh #ffffff8c,
+    0.1vw 48.9vh #ffffff8c,
+    78.0vw 1.1vh #ffffff8c,
+    60.5vw 29.1vh #ffffff8c,
+    87.7vw 18.0vh #ffffff73,
+    31.7vw 22.0vh #ffffff66,
+    47.9vw 46.6vh #ffffff8c,
+    13.7vw 61.8vh #ffffff8c,
+    33.5vw 47.6vh #ffffff66,
+    71.1vw 39.1vh #ffffff73,
+    58.9vw 84.1vh #ffffff73,
+    22.5vw 38.4vh #ffffff8c,
+    37.6vw 28.1vh #ffffff73,
+    3.7vw 36.6vh #ffffff8c,
+    58.6vw 13.5vh #ffffff73,
+    27.0vw 87.7vh #ffffff8c,
+    38.8vw 54.7vh #ffffff8c,
+    19.3vw 58.0vh #ffffff73,
+    68.1vw 18.5vh #ffffff73,
+    88.1vw 60.1vh #ffffff66,
+    76.5vw 53.3vh #ffffff66,
+    48.5vw 52.8vh #ffffff8c,
+    97.4vw 45.0vh #ffffff73,
+    44.1vw 72.8vh #ffffff8c,
+    90.5vw 34.8vh #ffffff73,
+    57.6vw 96.0vh #ffffff66,
+    34.3vw 2.8vh #ffffff8c,
+    5.1vw 93.7vh #ffffff8c,
+    66.9vw 39.0vh #ffffff66,
+    55.2vw 25.6vh #ffffff8c,
+    38.6vw 66.2vh #ffffff8c,
+    15.6vw 65.4vh #ffffff73,
+    72.2vw 15.7vh #ffffff73,
+    38.7vw 40.3vh #ffffff66,
+    50.7vw 35.1vh #ffffff73,
+    82.6vw 10.5vh #ffffff73,
+    30.5vw 86.2vh #ffffff73,
+    4.2vw 55.7vh #ffffff66,
+    91.1vw 5.0vh #ffffff8c,
+    47.6vw 51.0vh #ffffff8c,
+    9.6vw 97.5vh #ffffff8c,
+    58.1vw 35.8vh #ffffff8c,
+    22.7vw 57.7vh #ffffff73,
+    16.3vw 0.8vh #ffffff8c,
+    24.2vw 49.7vh #ffffff8c,
+    1.3vw 42.0vh #ffffff8c,
+    54.2vw 64.8vh #ffffff73,
+    20.2vw 30.1vh #ffffff73,
+    55.0vw 69.7vh #ffffff8c,
+    68.1vw 51.6vh #ffffff73,
+    57.5vw 86.6vh #ffffff66,
+    7.9vw 8.0vh #ffffff66,
+    68.6vw 14.3vh #ffffff66,
+    14.2vw 50.8vh #ffffff8c,
+    79.7vw 5.6vh #ffffff8c,
+    84.2vw 90.1vh #ffffff8c,
+    93.4vw 12.6vh #ffffff8c,
+    78.1vw 29.2vh #ffffff8c,
+    79.1vw 50.7vh #ffffff66,
+    51.7vw 65.5vh #ffffff8c,
+    25.3vw 35.6vh #ffffff8c,
+    39.3vw 17.1vh #ffffff8c,
+    2.6vw 81.6vh #ffffff73,
+    51.7vw 13.1vh #ffffff8c,
+    26.6vw 58.3vh #ffffff73,
+    34.2vw 30.8vh #ffffff8c,
+    21.5vw 78.8vh #ffffff8c,
+    29.8vw 9.3vh #ffffff66,
+    12.9vw 39.2vh #ffffff66,
+    94.3vw 93.4vh #ffffff8c,
+    97.7vw 37.0vh #ffffff8c,
+    99.8vw 37.9vh #ffffff73,
+    54.5vw 52.9vh #ffffff8c,
+    36.4vw 56.5vh #ffffff8c,
+    42.1vw 99.2vh #ffffff73,
+    74.3vw 34.1vh #ffffff8c,
+    38.1vw 22.4vh #ffffff66,
+    20.4vw 84.8vh #ffffff73,
+    24.1vw 43.9vh #ffffff8c,
+    61.6vw 8.0vh #ffffff73,
+    3.0vw 29.0vh #ffffff8c,
+    18.8vw 22.5vh #ffffff73,
+    83.6vw 56.1vh #ffffff73,
+    27.7vw 14.5vh #ffffff66,
+    90.5vw 43.2vh #ffffff66,
+    32.1vw 5.3vh #ffffff8c,
+    47.2vw 55.2vh #ffffff8c,
+    15.6vw 92.0vh #ffffff8c,
+    20.2vw 4.8vh #ffffff8c,
+    14.7vw 46.1vh #ffffff66,
+    50.3vw 11.1vh #ffffff8c,
+    28.5vw 99.4vh #ffffff73,
+    21.6vw 82.3vh #ffffff8c,
+    61.4vw 36.7vh #ffffff73,
+    54.0vw 77.0vh #ffffff8c,
+    0.2vw 2.1vh #ffffff73,
+    5.4vw 2.2vh #ffffff8c,
+    3.8vw 24.3vh #ffffff73,
+    6.6vw 76.8vh #ffffff73,
+    86.9vw 9.5vh #ffffff73}
 .sf-bright{width:2.5px;height:2.5px;will-change:opacity;animation:star-twinkle 3.8s ease-in-out -1.7s infinite alternate;box-shadow:
-    44.4vw 66.8vh #fffffff2,
-    61.8vw 38.2vh #d9deeae6,
-    41.0vw 51.8vh #fffffff2,
-    83.5vw 62.8vh #fffffff2,
-    2.1vw 29.7vh #d9deeae6,
-    53.5vw 53.3vh #c5cbf5e6,
-    12.7vw 77.2vh #fffffff2,
-    92.0vw 61.9vh #d9deeae6,
-    59.0vw 69.7vh #fffffff2,
-    34.7vw 85.6vh #fffffff2,
-    54.1vw 28.4vh #c5cbf5e6,
-    26.9vw 97.1vh #d9deeae6,
-    0.7vw 97.0vh #fffffff2,
-    71.8vw 36.3vh #fffffff2,
-    88.1vw 43.7vh #c5cbf5e6,
-    11.3vw 96.1vh #fffffff2,
-    75.5vw 40.7vh #fffffff2,
-    95.4vw 85.4vh #c5cbf5e6,
-    2.4vw 99.3vh #fffffff2,
-    41.5vw 25.4vh #d9deeae6,
-    66.9vw 29.1vh #d9deeae6,
-    83.1vw 36.8vh #d9deeae6,
-    65.8vw 22.9vh #d9deeae6,
-    64.7vw 86.9vh #fffffff2,
-    54.0vw 90.0vh #fffffff2,
-    90.7vw 94.6vh #d9deeae6,
-    65.8vw 3.2vh #fffffff2,
-    28.5vw 91.5vh #fffffff2,
-    28.5vw 91.6vh #fffffff2,
-    65.7vw 89.6vh #fffffff2,
-    64.6vw 70.4vh #fffffff2,
-    33.0vw 30.5vh #fffffff2,
-    46.5vw 1.6vh #fffffff2,
-    65.2vw 30.6vh #fffffff2,
-    81.0vw 99.5vh #fffffff2,
-    29.6vw 20.8vh #c5cbf5e6,
-    82.7vw 7.9vh #d9deeae6,
-    6.1vw 85.7vh #fffffff2,
-    41.2vw 16.0vh #fffffff2,
-    19.5vw 10.5vh #d9deeae6,
-    18.1vw 95.5vh #d9deeae6,
-    12.9vw 83.6vh #fffffff2,
-    7.0vw 69.8vh #fffffff2,
-    50.4vw 99.6vh #fffffff2,
-    17.3vw 7.6vh #fffffff2,
-    14.3vw 55.5vh #d9deeae6,
-    70.3vw 58.5vh #c5cbf5e6,
-    41.4vw 65.7vh #fffffff2,
-    54.3vw 99.6vh #d9deeae6,
-    91.9vw 73.7vh #fffffff2,
-    37.1vw 39.8vh #c5cbf5e6,
-    54.3vw 15.4vh #d9deeae6}
+    44.4vw 66.8vh #ffffffd9,
+    61.8vw 38.2vh #ffffffb3,
+    41.0vw 51.8vh #ffffffd9,
+    83.5vw 62.8vh #ffffffd9,
+    2.1vw 29.7vh #ffffffb3,
+    53.5vw 53.3vh #ffffff99,
+    12.7vw 77.2vh #ffffffd9,
+    92.0vw 61.9vh #ffffffb3,
+    59.0vw 69.7vh #ffffffd9,
+    34.7vw 85.6vh #ffffffd9,
+    54.1vw 28.4vh #ffffff99,
+    26.9vw 97.1vh #ffffffb3,
+    0.7vw 97.0vh #ffffffd9,
+    71.8vw 36.3vh #ffffffd9,
+    88.1vw 43.7vh #ffffff99,
+    11.3vw 96.1vh #ffffffd9,
+    75.5vw 40.7vh #ffffffd9,
+    95.4vw 85.4vh #ffffff99,
+    2.4vw 99.3vh #ffffffd9,
+    41.5vw 25.4vh #ffffffb3,
+    66.9vw 29.1vh #ffffffb3,
+    83.1vw 36.8vh #ffffffb3,
+    65.8vw 22.9vh #ffffffb3,
+    64.7vw 86.9vh #ffffffd9,
+    54.0vw 90.0vh #ffffffd9,
+    90.7vw 94.6vh #ffffffb3,
+    65.8vw 3.2vh #ffffffd9,
+    28.5vw 91.5vh #ffffffd9,
+    28.5vw 91.6vh #ffffffd9,
+    65.7vw 89.6vh #ffffffd9,
+    64.6vw 70.4vh #ffffffd9,
+    33.0vw 30.5vh #ffffffd9,
+    46.5vw 1.6vh #ffffffd9,
+    65.2vw 30.6vh #ffffffd9,
+    81.0vw 99.5vh #ffffffd9,
+    29.6vw 20.8vh #ffffff99,
+    82.7vw 7.9vh #ffffffb3,
+    6.1vw 85.7vh #ffffffd9,
+    41.2vw 16.0vh #ffffffd9,
+    19.5vw 10.5vh #ffffffb3,
+    18.1vw 95.5vh #ffffffb3,
+    12.9vw 83.6vh #ffffffd9,
+    7.0vw 69.8vh #ffffffd9,
+    50.4vw 99.6vh #ffffffd9,
+    17.3vw 7.6vh #ffffffd9,
+    14.3vw 55.5vh #ffffffb3,
+    70.3vw 58.5vh #ffffff99,
+    41.4vw 65.7vh #ffffffd9,
+    54.3vw 99.6vh #ffffffb3,
+    91.9vw 73.7vh #ffffffd9,
+    37.1vw 39.8vh #ffffff99,
+    54.3vw 15.4vh #ffffffb3}
 @keyframes star-twinkle{from{opacity:.55}to{opacity:1}}
 /* More frequent streaks: shorter cycles, longer visible window, 12 of them */
 .ss1{--dur:7.5s;--delay:-.6s}.ss2{--dur:9s;--delay:-4.2s}.ss3{--dur:8s;--delay:-6.1s}
@@ -1948,3 +1948,302 @@ body{background-attachment:scroll}
   /* Cheaper streak glow on phones */
   .shooting-star::after{box-shadow:0 0 4px 1px rgba(255,255,255,.45)}
 }
+
+/* ── v18 reel palette #1: Glacier Blue #62A7EA + Navy #0C1B48.
+   Fresh splash: glacier background, white-tint light surfaces, navy
+   text/sidebar/CTAs, white only as tint, dense stars softened to white. Re-skins every earlier
+   layer; v16 header stacking + phone performance rules reaffirmed at end. ── */
+:root,[data-theme="dark"]{
+  --glacier:#62a7ea;--navy:#0c1b48;
+  --accent:#0c1b48;--accent-2:#3e7fc4;--gold:#2f6fb8;--on-accent:#ffffff;
+  --gold-soft:rgba(12,27,72,.1);--accent-soft:rgba(12,27,72,.1);
+  --green:#2f6fb8;--orange:#7fb6ee;--red:#b42318;--pink:#9cc8f2;--teal:#3e7fc4;
+  --text:#0c1b48;--text-2:rgba(12,27,72,.78);--text-3:rgba(12,27,72,.62);
+  --bg-a:#62a7ea;--bg-b:#a9d2f7;--blob1:#ffffff;--blob2:#ffffff;--blob3:#ffffff;--blob4:#ffffff;--blob-op:.5;
+  --glass:rgba(255,255,255,.96);--glass-strong:#ffffff;--glass-inner:rgba(12,27,72,.06);
+  --sheen:linear-gradient(155deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 48%,rgba(12,27,72,.05) 100%);
+  --border:rgba(255,255,255,.65);--line:rgba(12,27,72,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 52px -20px rgba(12,27,72,.65);
+  --shadow-lg:0 36px 88px -24px rgba(12,27,72,.75);
+  --input-bg:rgba(12,27,72,.05);--seg-bg:rgba(12,27,72,.08);--seg-on:#0c1b48;
+  --ring-track:rgba(12,27,72,.12);--check-border:rgba(12,27,72,.35);
+  --heat-0:rgba(12,27,72,.08);--heat-1:#cfe6fb;--heat-2:#9cc8f2;--heat-3:#3e7fc4;--heat-4:#0c1b48;
+  color-scheme:light;
+}
+html{background:#62a7ea}
+body{background:radial-gradient(120% 62% at 50% 118%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 38%,rgba(255,255,255,0) 68%),linear-gradient(180deg,#62a7ea,#8fc2f2 55%,#c4e0fb);color:var(--text)}
+h1{color:var(--text);font-weight:800;letter-spacing:-.035em}
+::selection{background:#0c1b48;color:#ffffff}
+:focus-visible{outline:3px solid rgba(12,27,72,.75);outline-offset:2px}
+.link,.auth-foot a,.link-btn,.pw-toggle,.select-opt.sel,.goal-num .pct,.wk.today,.bcol.today .blabel,.tt-dayhead.today,.day-tabs button.today{color:#0c1b48}
+.eyebrow{color:var(--text-3)}
+.muted{color:var(--text-2)}
+
+/* Background: glacier splash, white pin stars + pale horizon glow */
+.bg{background:radial-gradient(115% 58% at 50% 116%,rgba(255,255,255,.6) 0%,rgba(255,255,255,.22) 40%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#62a7ea,#8fc2f2 58%,#c4e0fb)}
+.bg::before{opacity:.75;background-image:
+  radial-gradient(1.5px 1.5px at 8% 14%,rgba(255,255,255,.85),transparent 60%),
+  radial-gradient(1px 1px at 18% 42%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1.5px 1.5px at 27% 8%,rgba(255,255,255,.7),transparent 60%),
+  radial-gradient(1px 1px at 36% 30%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(1px 1px at 44% 66%,rgba(255,255,255,.4),transparent 60%),
+  radial-gradient(1.5px 1.5px at 53% 18%,rgba(255,255,255,.8),transparent 60%),
+  radial-gradient(1px 1px at 61% 48%,rgba(255,255,255,.45),transparent 60%),
+  radial-gradient(1.5px 1.5px at 69% 10%,rgba(255,255,255,.75),transparent 60%),
+  radial-gradient(1px 1px at 76% 36%,rgba(255,255,255,.6),transparent 60%),
+  radial-gradient(1.5px 1.5px at 84% 58%,rgba(255,255,255,.8),transparent 60%),
+  radial-gradient(1px 1px at 90% 22%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(1px 1px at 94% 74%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1px 1px at 12% 78%,rgba(255,255,255,.4),transparent 60%),
+  radial-gradient(1.5px 1.5px at 66% 82%,rgba(255,255,255,.65),transparent 60%),
+  radial-gradient(1px 1px at 31% 88%,rgba(255,255,255,.45),transparent 60%),
+  radial-gradient(1px 1px at 48% 6%,rgba(255,255,255,.5),transparent 60%)}
+.bg::after{background:radial-gradient(closest-side,rgba(255,255,255,.2) 0%,rgba(255,255,255,.07) 52%,rgba(255,255,255,0) 78%);
+  box-shadow:0 -1px 0 rgba(255,255,255,.16) inset}
+.sf-far{opacity:.55}.sf-mid{opacity:.7}
+.shooting-star{--star:rgba(12,27,72,.55);--star-core:#0c1b48;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.35) 55%,rgba(12,27,72,.65) 94%,#0c1b48 100%)}
+.shooting-star::after{box-shadow:0 0 6px 1px rgba(255,255,255,.5)}
+[data-theme="dark"] .shooting-star{--star:rgba(12,27,72,.55)}
+
+/* White-tint cards/surfaces: navy ink via local vars */
+.card,.kpi,.auth-card,.sheet,.select-menu,.banner,.quick,.kcol{
+  --text:#0c1b48;--text-2:rgba(12,27,72,.74);--text-3:rgba(12,27,72,.6);
+  --line:rgba(12,27,72,.14);--glass-inner:rgba(12,27,72,.06);
+  --input-bg:rgba(12,27,72,.05);--seg-bg:rgba(12,27,72,.08);
+  --ring-track:rgba(12,27,72,.12);--check-border:rgba(12,27,72,.35);
+  --accent-soft:rgba(12,27,72,.1);--gold-soft:rgba(12,27,72,.08);
+  color:var(--text)}
+.glass,.card{background:linear-gradient(160deg,#ffffff,rgba(255,255,255,.93));border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(var(--glass-blur,22px)) saturate(120%);backdrop-filter:blur(var(--glass-blur,22px)) saturate(120%)}
+@media(hover:hover){.card:hover{border-color:#ffffff}}
+.kpi{background:linear-gradient(160deg,#ffffff,rgba(255,255,255,.92));border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.kpi span{color:var(--text-3)}
+.quick{background:linear-gradient(160deg,#ffffff,rgba(255,255,255,.93));border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.quick:focus-within{border-color:#ffffff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.empty-icon{color:#0c1b48;background:rgba(12,27,72,.1)}
+.tile-icon{box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.acct,.task,.tt-row,.menu-item:hover,.day-tabs button,.day-chips button{background:var(--glass-inner);border-color:var(--line)}
+.task:hover,.tt-row:hover,.food:hover{background:rgba(12,27,72,.1);box-shadow:0 10px 24px -16px rgba(12,27,72,.5)}
+kbd{background:rgba(12,27,72,.07);border-color:var(--line);color:var(--text-2)}
+.card .link,.auth-card .link,.card .link-btn,.card .pw-toggle,.auth-card .pw-toggle{color:#0c1b48}
+.card .eyebrow,.auth-card .eyebrow{color:var(--text-3)}
+:is(.card,.auth-card,.sheet) :focus-visible{outline-color:rgba(12,27,72,.75)}
+
+/* Navy sidebar, white tab bar */
+.sidebar{background-color:#0c1b48;background-image:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 24px 54px -20px rgba(12,27,72,.8);color:#ffffff}
+.sidebar nav{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.brand img,.auth-brand img{box-shadow:0 10px 24px -10px rgba(12,27,72,.8)}
+.brand span{color:rgba(255,255,255,.72)}
+.nav-item{color:rgba(255,255,255,.78)}.nav-item:hover{background:rgba(255,255,255,.12);color:#ffffff}
+.tabbar{background:linear-gradient(165deg,#ffffff,rgba(255,255,255,.94));border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 18px 40px -16px rgba(12,27,72,.75);color:#0c1b48}
+.tab{color:rgba(12,27,72,.62)}
+.streak-card{background:rgba(255,255,255,.12);color:#ffffff;border:1px solid rgba(255,255,255,.2)}
+.streak-card strong{color:#ffffff}.streak-card span{color:rgba(255,255,255,.72)}
+.kbd-hint{color:rgba(255,255,255,.55)}
+
+/* CTAs: navy pill + white text; active nav inverted per surface */
+.btn-primary,.fab,.avatar,.day-tabs button.on,.day-chips button.on,.ttx-strip button.on,.ttx-strip button.on.today,
+.ttx-count,.ttx-count.live,.ttr-now-row span,.kactions .kmove-next:not(:disabled),.cal-day.is-today .cal-num,
+.badge-alert,.chip-alert,.banner-icon{
+  background:#0c1b48;color:#ffffff;border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -14px rgba(12,27,72,.8)}
+.btn-primary{border-radius:999px;font-weight:700}
+.btn-primary:hover:not(:disabled){background:#16295e;box-shadow:0 16px 34px -14px rgba(12,27,72,.85)}
+.fab{border:2px solid rgba(255,255,255,.8)}
+.nav-item.active{background:#ffffff;color:#0c1b48;border:1px solid #ffffff;box-shadow:0 12px 26px -12px rgba(12,27,72,.8)}
+.tab.active{background:#0c1b48;color:#ffffff;border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 22px -12px rgba(12,27,72,.8)}
+.btn-ghost{background:rgba(255,255,255,.55);border:1px solid rgba(12,27,72,.3);color:#0c1b48}
+.btn-ghost:hover{background:rgba(255,255,255,.8)}
+:is(.card,.auth-card,.sheet,.kpi,.banner) .btn-ghost{background:rgba(12,27,72,.05);border:1px solid rgba(12,27,72,.28);color:#0c1b48}
+:is(.card,.auth-card,.sheet,.kpi,.banner) .btn-ghost:hover{background:rgba(12,27,72,.11)}
+.icon-btn{color:var(--text-3)}.icon-btn:hover:not(:disabled){background:rgba(12,27,72,.1);color:var(--text)}
+.sidebar .icon-btn{color:rgba(255,255,255,.8)}.hero .icon-btn,.page-head .icon-btn{color:rgba(12,27,72,.75)}
+.sidebar .icon-btn:hover:not(:disabled),.hero .icon-btn:hover:not(:disabled),.page-head .icon-btn:hover:not(:disabled){background:rgba(255,255,255,.14);color:#ffffff}
+.seg{background:var(--seg-bg)}.seg button{color:var(--text-3)}
+.seg button.on{background:#0c1b48;color:#ffffff;box-shadow:0 2px 8px rgba(12,27,72,.45)}
+.pill,.chip,.ttx-badge{background:rgba(255,255,255,.55);border:1px solid rgba(12,27,72,.22);color:#0c1b48}
+:is(.card,.kpi,.sheet) .pill,:is(.card,.kpi,.sheet) .chip,:is(.card,.kpi,.sheet) .ttx-badge{background:rgba(12,27,72,.07);border:1px solid rgba(12,27,72,.18);color:#0c1b48}
+.pill-fire{color:#0c1b48;background:rgba(12,27,72,.1);border-color:rgba(12,27,72,.3)}
+.chip-miss,.badge-miss{color:#b42318}
+.switch{background:rgba(12,27,72,.22)}.switch i{background:#ffffff}
+.switch.on{background:#0c1b48}.switch.on i{background:#ffffff}
+.note{background:rgba(12,27,72,.08);color:var(--text-2)}.note svg{color:#0c1b48}
+.warn{background:rgba(12,27,72,.1);color:var(--text)}.warn svg{color:#0c1b48}
+.win{color:#0c1b48}
+.wk-fill,.bfill{background:linear-gradient(180deg,#3e7fc4,#0c1b48)}
+.cal-day{background:rgba(12,27,72,.05);border-color:var(--line)}
+.cal-day:hover{background:rgba(12,27,72,.1)}
+.cal-day.sel{border-color:#0c1b48;box-shadow:0 0 0 3px rgba(12,27,72,.25)}
+.cal-day.all-done{background:rgba(12,27,72,.12)}
+.cal-prog b,.dots7 span.hit{background:#0c1b48}.dots7 span.part{background:rgba(12,27,72,.4)}
+.j-item:hover{background:rgba(12,27,72,.06)}.j-item.on{background:rgba(12,27,72,.12)}
+.moods button{background:rgba(12,27,72,.05);border-color:var(--line)}
+.moods button.on{background:rgba(12,27,72,.14);border-color:#0c1b48}
+.glasses button.on{background:linear-gradient(180deg,#3e7fc4,#0c1b48)}
+.stepper{background:rgba(12,27,72,.07)}.stepper button{color:var(--text-2)}
+.stepper button+button{color:var(--text)}.stepper button:hover{background:rgba(12,27,72,.1)}
+
+/* Inputs, sheets, menus */
+.input{background:var(--input-bg);border:1px solid rgba(12,27,72,.22);color:var(--text)}
+.input::placeholder{color:rgba(12,27,72,.48)}
+.input:focus{border-color:#0c1b48;box-shadow:0 0 0 4px rgba(12,27,72,.18)}
+.search,.placement-search{background:rgba(255,255,255,.65);border-color:rgba(12,27,72,.22);color:rgba(12,27,72,.72)}
+.placement-search:focus-within{border-color:#0c1b48;box-shadow:0 0 0 4px rgba(12,27,72,.18);color:#0c1b48}
+.sheet-backdrop{background:rgba(12,27,72,.62)}
+.sheet{background:linear-gradient(165deg,#ffffff,rgba(255,255,255,.96));border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow-lg)}
+.select-menu{background:linear-gradient(165deg,#ffffff,rgba(255,255,255,.97));box-shadow:0 24px 60px -16px rgba(12,27,72,.7),0 0 0 .5px rgba(12,27,72,.15)}
+.select-opt{color:#0c1b48}.select-opt.active{background:rgba(12,27,72,.12)}
+.select-btn.open{border-color:#0c1b48;box-shadow:0 0 0 4px rgba(12,27,72,.18)}
+.banner{background:linear-gradient(160deg,#ffffff,rgba(255,255,255,.95));border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 36px -18px rgba(12,27,72,.75)}
+.sync-banner span{color:var(--text-2)}
+input[type="range"]{accent-color:#0c1b48}
+*{scrollbar-color:rgba(12,27,72,.4) transparent}
+*::-webkit-scrollbar-thumb{background:rgba(12,27,72,.3);background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:rgba(12,27,72,.5);background-clip:content-box}
+
+/* Auth / login: white card on glacier splash */
+.auth-wrap{background:transparent;overflow:hidden}
+.auth-wrap::before,.auth-wrap::after{display:none}
+.auth-card{background:linear-gradient(155deg,#ffffff 0%,rgba(255,255,255,.96) 55%,#cfe6fb 100%);
+  border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 44px 96px -30px rgba(12,27,72,.85);
+  -webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%)}
+.auth-card .input{background:rgba(12,27,72,.05);border-color:rgba(12,27,72,.22);box-shadow:none}
+.auth-card .input:focus{background:rgba(12,27,72,.08);border-color:#0c1b48;box-shadow:0 0 0 4px rgba(12,27,72,.18)}
+.auth-ok{color:#0c1b48}
+.auth-foot{color:rgba(12,27,72,.8)}
+.auth-card .auth-foot{color:rgba(12,27,72,.74)}
+.auth-card .auth-foot a{color:#0c1b48}
+.route-loading-dot{background:#ffffff}
+.route-loading::after{background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.5),rgba(255,255,255,.25),rgba(255,255,255,.15));background-size:220% 100%}
+
+/* OTP animation preserved, navy on white */
+.otp-half{background:linear-gradient(155deg,rgba(12,27,72,.07),rgba(12,27,72,.03));border:1px solid rgba(12,27,72,.25);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 34px -18px rgba(12,27,72,.55)}
+.otp-stage:focus-within .otp-half{border-color:#0c1b48;box-shadow:0 0 0 4px rgba(12,27,72,.2),0 16px 34px -18px rgba(12,27,72,.55)}
+.otp-digit{color:rgba(12,27,72,.35)}.otp-digit.filled{color:#0c1b48}
+.otp-digit.active::after{background:#0c1b48}
+.otp-dash{background:#3e7fc4}
+.otp-stage.is-checking .otp-dash{background:#0c1b48;box-shadow:0 0 14px 3px rgba(12,27,72,.45)}
+.otp-check circle{fill:rgba(12,27,72,.1);stroke:#0c1b48}
+.otp-check path{stroke:#0c1b48}
+.otp-bang{background:#0c1b48;color:#ffffff;box-shadow:0 10px 22px -8px rgba(12,27,72,.7)}
+.otp-stage.is-error .otp-half-left,.otp-stage.is-error .otp-half-right{border-color:#b42318}
+
+/* Timetable / Campus Route */
+.ttr-hero::before,.ttx-hero::before{background:radial-gradient(55% 130% at 6% 0%,rgba(12,27,72,.14),transparent 62%),radial-gradient(45% 120% at 96% 0%,rgba(12,27,72,.08),transparent 62%)}
+.ttr-hero .eyebrow{color:var(--text-3)}.ttr-focus-kicker{color:var(--text-2)}
+.ttx-strip{background:rgba(255,255,255,.55);border:1px solid rgba(12,27,72,.22)}
+.ttx-strip button{background:transparent;color:rgba(12,27,72,.78)}
+.ttx-strip button:hover{background:rgba(255,255,255,.75)}
+.ttx-strip button.today{color:#0c1b48}
+.ttr-route::before{background:linear-gradient(180deg,#0c1b48,rgba(12,27,72,.15));opacity:.5}
+.ttr-route::after{background:repeating-linear-gradient(180deg,rgba(12,27,72,.75) 0 5px,transparent 5px 13px)}
+.ttr-node{background:#ffffff;color:#0c1b48;border:2px solid color-mix(in srgb,var(--c) 70%,#0c1b48);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent),0 10px 22px -12px rgba(12,27,72,.6)}
+.ttr-station{background:linear-gradient(160deg,#ffffff,rgba(255,255,255,.92));border:1px solid rgba(255,255,255,.7);
+  border-left:3px solid var(--c);box-shadow:0 18px 36px -26px rgba(12,27,72,.65);color:#0c1b48;
+  --text:#0c1b48;--text-2:rgba(12,27,72,.74);--text-3:rgba(12,27,72,.6)}
+.ttr-stop.right .ttr-station{border-left:1px solid rgba(255,255,255,.7);border-right:3px solid var(--c)}
+.ttr-station:hover{box-shadow:0 22px 40px -26px rgba(12,27,72,.7)}
+.ttr-stop-no{color:var(--text-3)}.ttx-now{background:#0c1b48;color:#ffffff}
+.ttx-avatar,.kavatar{color:#0c1b48}
+.ttr-interchange span{color:var(--text-3)}
+.ttr-line.today{background:linear-gradient(90deg,rgba(12,27,72,.14),transparent 70%)}
+.ttr-track{background:rgba(12,27,72,.06);border-color:var(--line)}
+.ttr-track::before{background:repeating-linear-gradient(90deg,rgba(12,27,72,.35) 0 7px,transparent 7px 15px)}
+.ttr-segment{color:#0c1b48;border:2px solid rgba(255,255,255,.85)}
+.ttx-week-day,.ttx-entry,.ttx-mini{background:rgba(12,27,72,.05);border-color:var(--line)}
+.tt-block{background:color-mix(in srgb,var(--c) 26%,#ffffff);color:#0c1b48}
+.tt-now,.tt-now::before{background:#0c1b48}
+.ttx-progress i{background:linear-gradient(90deg,#3e7fc4,#0c1b48)}
+.ttx-ring{background:conic-gradient(#0c1b48 calc(var(--p)*1%),var(--ring-track) 0)}
+.ttx-ring::before{background:#ffffff}
+.ttr-holiday-icon{color:#ffffff;background:linear-gradient(150deg,#0c1b48,#16295e);box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.ttr-holiday-chip{background:rgba(12,27,72,.1);border-color:rgba(12,27,72,.3);color:#0c1b48}
+.ttr-holiday-chip button:hover{background:rgba(12,27,72,.14)}
+.ttr-holiday-date input{background:rgba(12,27,72,.05);border-color:rgba(12,27,72,.25);color:#0c1b48;color-scheme:light}
+
+/* Placement */
+.placement-hero::before{background:linear-gradient(90deg,#0c1b48,#3e7fc4,#ffffff)}
+.placement-offer-stat strong{color:var(--text)}
+.placement-legend button.on{background:rgba(255,255,255,.65);border-color:rgba(12,27,72,.4)}
+.placement-funnel span{box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.kcol{background-color:rgba(255,255,255,.94);background-image:linear-gradient(165deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 45%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+.kcard{background:linear-gradient(160deg,rgba(12,27,72,.07),rgba(12,27,72,.03));border:1px solid rgba(12,27,72,.16);
+  box-shadow:0 14px 30px -20px rgba(12,27,72,.55)}
+.kcard:hover{box-shadow:0 18px 38px -20px rgba(12,27,72,.6)}
+.kactions .icon-btn{background:rgba(12,27,72,.06);border:1px solid var(--line)}
+
+@media(prefers-reduced-transparency:reduce){
+  :root,[data-theme="dark"]{--glass:#ffffff;--glass-strong:#ffffff;--glass-inner:rgba(12,27,72,.08)}
+  .sidebar{background:#0c1b48}.sidebar nav{background:rgba(255,255,255,.08)}
+}
+@media(prefers-contrast:more){
+  :root,[data-theme="dark"]{--text-2:rgba(12,27,72,.92);--text-3:rgba(12,27,72,.82)}
+  .card,.kpi,.auth-card,.sheet{--text-2:rgba(12,27,72,.88);--text-3:rgba(12,27,72,.78);--line:rgba(12,27,72,.3)}
+}
+@media(prefers-reduced-motion:reduce){
+  .shooting-star{display:none;animation:none}
+  .sf-mid,.sf-bright{animation:none}
+}
+/* v16 guarantees reaffirmed after v18: headers above background, phone perf */
+.bg{z-index:-1;contain:paint}
+.main{position:relative;z-index:1}
+.sidebar{z-index:1}
+.hero,.page-head{position:relative;z-index:1}
+html.anim-paused .bg *,html.anim-paused .bg::before,html.anim-paused .bg::after{animation-play-state:paused!important}
+.starfield{transform:translateZ(0)}
+body{background-attachment:scroll}
+@media(max-width:920px){
+  .main{padding-top:calc(20px + env(safe-area-inset-top))}
+  .auth-wrap{padding-top:calc(24px + env(safe-area-inset-top))}
+}
+@media(max-width:760px){
+  :root,[data-theme="dark"]{--glass-blur:10px;
+    --shadow:0 1px 0 rgba(255,255,255,.85) inset,0 14px 30px -16px rgba(12,27,72,.6)}
+  .glass,.card,.sidebar,.tabbar,.ttx-card,.ttr-hero,.kpi,.quick,.auth-card,.banner{
+    -webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%)}
+  .tabbar{-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%)}
+  .sf-mid,.sf-bright{animation:none;will-change:auto}
+  .shooting-star::after{box-shadow:0 0 4px 1px rgba(255,255,255,.45)}
+}
+
+/* v18 dark-setting overrides: older [data-theme="dark"] rules outrank plain
+   class rules, so restate the two-colour surfaces at equal specificity.
+   Cards go solid white-tint for readability over the glacier splash. */
+.glass,.card{background:linear-gradient(160deg,#ffffff,#e8f3fe)}
+.kpi,.quick{background:linear-gradient(160deg,#ffffff,#e8f3fe)}
+[data-theme="dark"] .sidebar{background-color:#0c1b48;background-image:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));border-color:rgba(255,255,255,.28)}
+[data-theme="dark"] .tabbar{background:linear-gradient(165deg,#ffffff,#e8f3fe);border-color:rgba(255,255,255,.8)}
+[data-theme="dark"] .sidebar nav{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+[data-theme="dark"] .auth-wrap{background:transparent}
+[data-theme="dark"] .auth-card{background:linear-gradient(155deg,#ffffff 0%,#e8f3fe 100%);border-color:rgba(255,255,255,.85)}
+[data-theme="dark"] .auth-card .input{background:rgba(12,27,72,.05);border-color:rgba(12,27,72,.22)}
+[data-theme="dark"] .sheet{background:linear-gradient(165deg,#ffffff,#e8f3fe)}
+[data-theme="dark"] .auth-ok{color:#0c1b48}
+[data-theme="dark"] .otp-half{background:linear-gradient(155deg,rgba(12,27,72,.07),rgba(12,27,72,.03));border-color:rgba(12,27,72,.25)}
+[data-theme="dark"] .otp-digit{color:rgba(12,27,72,.35)}
+[data-theme="dark"] .otp-digit.filled{color:#0c1b48}
+[data-theme="dark"] *::-webkit-scrollbar-thumb{background:rgba(12,27,72,.3);background-clip:content-box}
+.auth-card .link-btn{color:#0c1b48}
+
+/* v18 saturation guard: keep navy deep, glacier fresh. */
+.sidebar{--glass-inner:rgba(255,255,255,.1);--line:rgba(255,255,255,.2);--text-2:rgba(255,255,255,.78);--text-3:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(105%);backdrop-filter:blur(18px) saturate(105%)}
+.sidebar nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+.glass,.card,.tabbar,.auth-card{-webkit-backdrop-filter:blur(var(--glass-blur,18px)) saturate(105%);backdrop-filter:blur(var(--glass-blur,18px)) saturate(105%)}
+@media(max-width:760px){
+  .glass,.card,.sidebar,.tabbar,.ttx-card,.ttr-hero,.kpi,.quick,.auth-card,.banner{
+    -webkit-backdrop-filter:blur(10px) saturate(105%);backdrop-filter:blur(10px) saturate(105%)}
+  .tabbar{-webkit-backdrop-filter:blur(12px) saturate(105%);backdrop-filter:blur(12px) saturate(105%)}
+}
+.task,.tt-row,.kcol,.acct,.menu-item:hover,.day-tabs button,.day-chips button{
+  -webkit-backdrop-filter:blur(8px) saturate(105%);backdrop-filter:blur(8px) saturate(105%)}
+
+/* v18 sidebar fix: .sidebar also carries .glass, whose white-card rule
+   outranked the navy sidebar in light setting (white-on-white nav). */
+.sidebar.glass{background-color:#0c1b48;background-image:linear-gradient(165deg,rgba(98,167,234,.35),rgba(98,167,234,.12) 55%,rgba(98,167,234,.22));border:1px solid rgba(255,255,255,.35);color:#ffffff}

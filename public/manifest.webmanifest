@@ -4,23 +4,23 @@
   "description": "Daily, monthly and final targets with persistent reminders.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05070d",
-  "theme_color": "#05070d",
+  "background_color": "#62a7ea",
+  "theme_color": "#62a7ea",
   "icons": [
     {
-      "src": "/api/icon?size=192&v=shooting-stars",
+      "src": "/api/icon?size=192&v=glacier-navy",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/api/icon?size=512&v=shooting-stars",
+      "src": "/api/icon?size=512&v=glacier-navy",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/api/icon?size=512&v=shooting-stars",
+      "src": "/api/icon?size=512&v=glacier-navy",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

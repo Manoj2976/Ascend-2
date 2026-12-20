@@ -29,10 +29,10 @@ export default function Insights() {
   const missed = weekTotal - weekDone;
 
   const tiles = [
-    { icon: Flame, label: "Current streak", value: `${streak}d`, tint: "#a8aec2" },
-    { icon: Trophy, label: "Best streak", value: `${best}d`, tint: "#a8aec2" },
-    { icon: TargetIcon, label: "30-day completion", value: `${Math.round(rate * 100)}%`, tint: "#8b93e8" },
-    { icon: Clock, label: "Focus this week", value: `${(focusWeek / 60).toFixed(1)}h`, tint: "#93a5fd" },
+    { icon: Flame, label: "Current streak", value: `${streak}d`, tint: "#9cc8f2" },
+    { icon: Trophy, label: "Best streak", value: `${best}d`, tint: "#9cc8f2" },
+    { icon: TargetIcon, label: "30-day completion", value: `${Math.round(rate * 100)}%`, tint: "#2f6fb8" },
+    { icon: Clock, label: "Focus this week", value: `${(focusWeek / 60).toFixed(1)}h`, tint: "#3e7fc4" },
   ];
 
   return (

@@ -148,7 +148,7 @@ export default function Dashboard() {
                     <strong>{g.title}</strong>
                     <span className="big-num">{Math.round(p * 100)}%</span>
                   </div>
-                  <Bar pct={p} color="linear-gradient(90deg,#8b93e8,#a8aec2,#b7bde0)" height={10} />
+                  <Bar pct={p} color="linear-gradient(90deg,#2f6fb8,#9cc8f2,#cfe6fb)" height={10} />
                   <span className="muted small">{left == null ? "No deadline set" : left >= 0 ? `${left} days left · ${fmtDate(g.deadline, { month: "short", day: "numeric", year: "numeric" })}` : `Deadline passed ${-left} days ago`}</span>
                 </div>
               );
@@ -238,7 +238,7 @@ export default function Dashboard() {
                   const n = dailyCount(g, today);
                   return (
                     <div key={g.id} className="dt">
-                      <Ring pct={dailyPct(g, today)} size={46} stroke={6} from="#8b93e8" to="#93a5fd">
+                      <Ring pct={dailyPct(g, today)} size={46} stroke={6} from="#2f6fb8" to="#3e7fc4">
                         <span className="tiny">{n}</span>
                       </Ring>
                       <div className="grow" onClick={() => openGoal(g)}>

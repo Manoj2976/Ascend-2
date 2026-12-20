@@ -6,8 +6,8 @@ import { mmss, todayKey } from "../lib/dates";
 import { beep, showNotification } from "../lib/reminders";
 
 const MODES = {
-  focus: { label: "Focus", mins: 25, from: "#a5b4fc", to: "#818cf8" },
-  break: { label: "Break", mins: 5, from: "#8b93e8", to: "#93a5fd" },
+  focus: { label: "Focus", mins: 25, from: "#9cc8f2", to: "#1d3a7a" },
+  break: { label: "Break", mins: 5, from: "#2f6fb8", to: "#3e7fc4" },
 };
 
 export default function FocusTimer() {

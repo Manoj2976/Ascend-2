@@ -3,8 +3,8 @@
 // Why: Chrome on Android builds the installed app (WebAPK) icon from PNG
 // icons in the manifest (192px + 512px, maskable). An SVG-only manifest
 // leaves the old installed icon in place, and binary PNGs cannot be pushed
-// through the GitHub connector. This function draws the dark Shooting
-// Stars icon (near-black blue, indigo glow, pin stars, white A) with a
+// through the GitHub connector. This function draws the glacier/navy icon
+// (glacier blue, white glow, pin stars, navy A) with a
 // tiny built-in PNG encoder — no dependencies, free on Vercel.
 
 import { deflateSync } from "node:zlib";
@@ -103,19 +103,18 @@ const CHEVRON = [
 ];
 
 function pixel(x, y) {
-  // Diagonal near-black blue gradient (#11142a -> #03050a).
-  const t = (x + y) / 1024;
-  let r = 17 + (3 - 17) * t;
-  let g = 20 + (5 - 20) * t;
-  let b = 42 + (10 - 42) * t;
-  // Indigo-violet glow rising from bottom centre (planetary horizon).
+  // Glacier Blue #62a7ea + Navy #0c1b48, white only as tint.
+  let r = 98;
+  let g = 167;
+  let b = 234;
+  // White glow rising from bottom centre.
   const dx = (x - 256) / 330;
   const dy = (y - 560) / 300;
   const glow = Math.max(0, 1 - (dx * dx + dy * dy));
   const ga = glow * glow * 0.85;
-  r += (43 - r) * ga;
-  g += (35 - g) * ga;
-  b += (100 - b) * ga;
+  r += (255 - r) * ga * 0.45;
+  g += (255 - g) * ga * 0.45;
+  b += (255 - b) * ga * 0.45;
   // Pin stars.
   for (const s of STARS) {
     const ddx = x - s.x;
@@ -142,20 +141,20 @@ function pixel(x, y) {
   const dist = Math.hypot(x - px, y - py);
   if (dist < 2.2) {
     const a = (1 - dist / 2.2) * (0.25 + 0.75 * tt);
-    r += (235 - r) * a;
-    g += (240 - g) * a;
-    b += (255 - b) * a;
+    r += (12 - r) * a;
+    g += (27 - g) * a;
+    b += (72 - b) * a;
   }
-  // White A + lavender chevron.
+  // Navy A + white chevron.
   if (inPolygon(x, y, A)) {
+    r = 12;
+    g = 27;
+    b = 72;
+  }
+  if (inPolygon(x, y, CHEVRON)) {
     r = 255;
     g = 255;
     b = 255;
-  }
-  if (inPolygon(x, y, CHEVRON)) {
-    r = 139;
-    g = 147;
-    b = 232;
   }
   return [r, g, b];
 }

@@ -5,12 +5,12 @@ export const DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const DAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export const KINDS = [
-  { id: "Class", color: "#93a5fd" },
-  { id: "Lab", color: "#a8aec2" },
-  { id: "Study", color: "#969db3" },
-  { id: "Practice", color: "#b7bde0" },
-  { id: "Break", color: "#8b93e8" },
-  { id: "Other", color: "#7c86c9" },
+  { id: "Class", color: "#3e7fc4" },
+  { id: "Lab", color: "#9cc8f2" },
+  { id: "Study", color: "#7fb6ee" },
+  { id: "Practice", color: "#cfe6fb" },
+  { id: "Break", color: "#2f6fb8" },
+  { id: "Other", color: "#1d3a7a" },
 ];
 export const kindColor = (id) => (KINDS.find((k) => k.id === id) || KINDS[KINDS.length - 1]).color;
 

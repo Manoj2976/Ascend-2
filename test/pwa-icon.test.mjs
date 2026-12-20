@@ -14,7 +14,7 @@ test("manifest offers PNG 192/512 + maskable icons for Chrome install", () => {
   assert.ok(png.some((i) => i.sizes === "512x512" && i.purpose === "any"));
   assert.ok(png.some((i) => i.sizes === "512x512" && i.purpose === "maskable"));
   for (const icon of png) assert.match(icon.src, /^\/api\/icon\?size=\d+&v=/);
-  assert.equal(manifest.theme_color, "#05070d");
+  assert.equal(manifest.theme_color, "#62a7ea");
 });
 
 test("apple-touch-icon points at the generated PNG", () => {
@@ -24,7 +24,7 @@ test("apple-touch-icon points at the generated PNG", () => {
   );
 });
 
-test("rendered icons are valid PNGs at the exact size, dark themed", () => {
+test("rendered icons are valid PNGs at the exact size, glacier themed", () => {
   for (const size of [180, 192, 512]) {
     const png = renderIconPng(size);
     assert.deepEqual(
