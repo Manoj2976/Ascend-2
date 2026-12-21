@@ -2352,3 +2352,13 @@ body{font-variant-numeric:tabular-nums}
 blockquote,.quote{text-indent:-.45em;hanging-punctuation:first last}
 blockquote::before,.quote::before{content:"“";margin-left:-.45em}
 .j-item p,.empty p{hanging-punctuation:first last}
+
+/* OTP success visibility polish: the form fades/scales out as one group
+   after the fold-to-checkmark hold, instead of vanishing on redirect. */
+.otp-form{transition:opacity .3s ease,transform .3s ease}
+.otp-form.is-leaving{opacity:0;transform:scale(.985) translateY(6px);pointer-events:none}
+.otp-stage.is-success .otp-check{filter:drop-shadow(0 12px 24px rgba(12,27,72,.35))}
+@media (prefers-reduced-motion:reduce){
+  .otp-form{transition:none}
+  .otp-form.is-leaving{opacity:1;transform:none}
+}

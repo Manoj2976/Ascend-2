@@ -12,7 +12,7 @@ import { loginNeedsOtp } from "../lib/loginOtp";
 // only arrive after the code validates. With login OTP disabled, step 1
 // returns the token directly, exactly as before.
 export default function Login() {
-  const { login, verifyLoginOtp, resendLoginOtp, continueAsGuest } = useAuth();
+  const { login, verifyLoginOtp, completeSignIn, resendLoginOtp, continueAsGuest } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -88,12 +88,12 @@ export default function Login() {
           submitLabel="Verify and sign in"
           busyLabel="Signing in…"
           hint="The code expires in 10 minutes and can be used once. Check spam if it doesn't arrive."
-          onSubmit={(em, code) => verifyLoginOtp(em, code)}
+          onSubmit={(em, code) => verifyLoginOtp(em, code, { holdSignIn: true })}
           onResend={(em) => resendLoginOtp(em, password)}
-          onVerified={() => {
-            // JWT issued and stored by verifyLoginOtp; auth state flips to
-            // signed-in and the router leaves this page.
-            setNotice("Signed in.");
+          onVerified={(_msg, r) => {
+            // The OTP success animation has finished; only now store the JWT
+            // so auth flips to signed-in and the router leaves this page.
+            completeSignIn(r);
           }}
         />
       </AuthLayout>

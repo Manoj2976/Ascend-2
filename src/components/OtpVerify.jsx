@@ -1,7 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { authApi } from "../lib/api";
-import { isCompleteOtpCode, otpHalves, sanitizeOtpCode } from "../lib/otpCode";
+import { isCompleteOtpCode, otpCheckingWaitMs, otpHalves, OTP_TIMING, sanitizeOtpCode } from "../lib/otpCode";
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // 6-digit email OTP entry + resend, shared by signup verification,
 // /verify-email and the login second step. By default it talks to the
@@ -30,14 +32,20 @@ export default function OtpVerify({
 }) {
   const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState("");
-  // entering | checking | success | error
+  // entering | checking | success | leaving | error
   const [phase, setPhase] = useState("entering");
   const [resending, setResending] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [cooldown, setCooldown] = useState(0);
   const inputRef = useRef(null);
-  const busy = phase === "checking" || phase === "success" || resending;
+  const submitGuard = useRef(false);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => { alive.current = false; };
+  }, []);
+  const busy = phase === "checking" || phase === "success" || phase === "leaving" || resending;
 
   useEffect(() => setEmail(initialEmail), [initialEmail]);
   useEffect(() => {
@@ -56,25 +64,45 @@ export default function OtpVerify({
 
   const verify = async (e) => {
     e.preventDefault();
-    if (busy || !isCompleteOtpCode(code) || !email.trim()) return;
+    // Ref guard as well as state: a double-tap / repeated Enter in the same
+    // tick must never submit the single-use code twice.
+    if (busy || submitGuard.current || !isCompleteOtpCode(code) || !email.trim()) return;
+    submitGuard.current = true;
     setPhase("checking");
     setError("");
     setNotice("");
+    const startedAt = Date.now();
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     try {
       const r = onSubmit
         ? await onSubmit(email.trim(), code)
         : await authApi.verifyEmail({ email: email.trim(), code });
+      // Hold the checking spring briefly even if the API answered instantly,
+      // then play the fold-to-checkmark and hold it, then fade out. Only
+      // after that do we hand over — for login, onVerified is what actually
+      // completes sign-in, so the router can't yank this page away early.
+      if (!reduced) await sleep(otpCheckingWaitMs(startedAt, Date.now()));
+      if (!alive.current) return;
       setPhase("success");
-      // Let the fold-to-checkmark play before handing over (sign-in flips
-      // the page). Reduced-motion users skip straight through.
-      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      setTimeout(() => onVerified?.(r?.message || "Your email is verified. You can sign in now.", r), reduced ? 0 : 950);
+      await sleep(reduced ? OTP_TIMING.reducedSuccessMs : OTP_TIMING.successHoldMs);
+      if (!alive.current) return;
+      if (!reduced) {
+        setPhase("leaving");
+        await sleep(OTP_TIMING.leavingMs);
+        if (!alive.current) return;
+      }
+      onVerified?.(r?.message || "Your email is verified. You can sign in now.", r);
     } catch (err) {
+      // Same minimum checking hold, so the error state doesn't flash either.
+      if (!reduced) await sleep(otpCheckingWaitMs(startedAt, Date.now()));
+      if (!alive.current) return;
       // Keep the code visible/readable in the error state (reel behaviour);
       // editing it returns to the entering state.
       setPhase("error");
       setError(err.message || "That code is invalid or has expired. Request a new one below.");
       inputRef.current?.focus();
+    } finally {
+      submitGuard.current = false;
     }
   };
 
@@ -99,18 +127,18 @@ export default function OtpVerify({
   const halves = otpHalves(code);
   const statusText =
     phase === "checking" ? "Checking your code…" :
-    phase === "success" ? "Code verified." :
+    phase === "success" || phase === "leaving" ? "Code verified." :
     phase === "error" ? "That code didn't match." : "";
 
   return (
-    <form className="form" onSubmit={verify} noValidate>
+    <form className={`form otp-form is-${phase}`} onSubmit={verify} noValidate>
       <label className="field">
         <span className="field-label">Email</span>
         <input className="input" type="email" autoComplete="email" value={email} disabled={lockEmail} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
       </label>
       <div className="field">
         <label className="field-label" htmlFor="otp-code">6-digit code from your email</label>
-        <div className={`otp-stage is-${phase}`} data-phase={phase}>
+        <div className={`otp-stage is-${phase === "leaving" ? "success" : phase}`} data-phase={phase}>
           <div className="otp-bar" aria-hidden="true">
             {halves.map((half, h) => (
               <Fragment>
@@ -153,7 +181,7 @@ export default function OtpVerify({
             autoFocus={autoFocus}
             maxLength={6}
             value={code}
-            disabled={phase === "checking" || phase === "success"}
+            disabled={phase === "checking" || phase === "success" || phase === "leaving"}
             onChange={(e) => changeCode(e.target.value)}
             aria-label="6-digit verification code"
             aria-invalid={phase === "error" || undefined}
@@ -175,7 +203,7 @@ export default function OtpVerify({
       )}
       <button className="btn btn-primary btn-block" disabled={busy || !isCompleteOtpCode(code) || !email.trim()}>
         {phase === "checking" ? <Loader2 size={17} className="spin" /> : null}
-        {phase === "checking" ? busyLabel : phase === "success" ? "Verified ✓" : submitLabel}
+        {phase === "checking" ? busyLabel : phase === "success" || phase === "leaving" ? "Verified ✓" : submitLabel}
       </button>
       <button type="button" className="btn btn-ghost btn-block" onClick={resend} disabled={busy || cooldown > 0 || !email.trim()}>
         {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
