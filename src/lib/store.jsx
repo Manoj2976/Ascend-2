@@ -3,6 +3,7 @@ import { todayKey } from "./dates";
 import { isUuid, uid } from "./constants";
 import { DEFAULT_DIET, normalizeDiet } from "./diet";
 import { normalizeHolidays, toggleHoliday as toggleHolidayList } from "./timetable";
+import { safeExternalUrl } from "./safeUrl";
 
 // Data written before accounts existed lives under this key; it is also the "no account" (guest) store.
 export const GUEST_KEY = "ascend:v1";
@@ -59,7 +60,7 @@ const normalizeRaw = (p) => {
     ...p,
     tasks: Array.isArray(p?.tasks) ? p.tasks : [],
     goals: Array.isArray(p?.goals) ? p.goals : [],
-    applications: Array.isArray(p?.applications) ? p.applications : [],
+    applications: Array.isArray(p?.applications) ? p.applications.map((a) => ({ ...a, link: safeExternalUrl(a?.link) })) : [],
     journal: p?.journal && typeof p.journal === "object" ? p.journal : {},
     focus: p?.focus && typeof p.focus === "object" ? p.focus : {},
     timetable: Array.isArray(p?.timetable) ? p.timetable : [],

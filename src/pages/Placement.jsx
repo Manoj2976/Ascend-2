@@ -8,6 +8,7 @@ import { useStore } from "../lib/store";
 import { useUI } from "../lib/ui";
 import { APP_STATUSES, STATUS_COLORS } from "../lib/constants";
 import { fmtDate } from "../lib/dates";
+import { safeExternalUrl } from "../lib/safeUrl";
 
 const ACTIVE = ["Wishlist", "Applied", "Online Test", "Interview"];
 const initials = (name = "?") =>
@@ -30,8 +31,8 @@ const AppCard = memo(function AppCard({ app, status, onOpen, onMove }) {
       <div className="kfoot">
         <span className="kdate"><CalendarDays size={13} />{fmtDate(app.date, { month: "short", day: "numeric", year: "numeric" })}</span>
         <span className="kactions">
-          {app.link && (
-            <a className="icon-btn sm" href={app.link} target="_blank" rel="noreferrer"
+          {safeExternalUrl(app.link) && (
+            <a className="icon-btn sm" href={safeExternalUrl(app.link)} target="_blank" rel="noopener noreferrer"
               aria-label={`Open ${app.company} link`} title="Open link">
               <ExternalLink size={14} />
             </a>
