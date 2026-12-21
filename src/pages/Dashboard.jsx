@@ -120,7 +120,7 @@ export default function Dashboard() {
             {week.map((d) => (
               <div key={d.key} className={`wk ${d.key === today ? "today" : ""}`} title={`${d.done}/${d.total}`}>
                 <div className="wk-bar">
-                  <div className="wk-fill" style={{ height: `${Math.round(d.pct * 100)}%` }} />
+                  <div className="wk-fill" style={{ transform: `scaleY(${Math.max(0, Math.min(1, d.pct))})` }} />
                 </div>
                 <span>{d.label.slice(0, 1)}</span>
               </div>
@@ -204,7 +204,7 @@ export default function Dashboard() {
           {overdue.length > 0 && (
             <div className="overdue">
               <div className="row between">
-                <h4>Carried over ({overdue.length})</h4>
+                <h4>Carried over ({overdue.length}) <span className="badge badge-miss">Overdue — needs attention</span></h4>
               </div>
               {overdue.slice(0, 4).map((t) => (
                 <div key={t.id} className="od-row">

@@ -38,7 +38,7 @@ export function Bar({ pct = 0, color = "var(--accent)", height = 8 }) {
   const p = Math.min(1, Math.max(0, pct));
   return (
     <div className="bar" style={{ height }}>
-      <div className="bar-fill" style={{ background: color, width: `${p * 100}%` }} />
+      <div className="bar-fill" style={{ background: color, transform: `scaleX(${p})` }} />
     </div>
   );
 }

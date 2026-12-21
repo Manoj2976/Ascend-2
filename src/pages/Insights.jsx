@@ -72,7 +72,7 @@ export default function Insights() {
               <div key={d.key} className={`bcol ${d.key === today ? "today" : ""}`}>
                 <span className="bval">{d.total ? `${Math.round(d.pct * 100)}%` : "–"}</span>
                 <div className="btrack">
-                  <div className="bfill" style={{ height: `${Math.max(d.total ? 4 : 0, d.pct * 100)}%` }} />
+                  <div className="bfill" style={{ transform: `scaleY(${Math.max(d.total ? 0.04 : 0, Math.min(1, d.pct))})` }} />
                 </div>
                 <span className="blabel">{d.label}</span>
               </div>

@@ -2252,3 +2252,103 @@ body{background-attachment:scroll}
 .auth-row-end{display:flex;justify-content:flex-end;margin-top:-6px}
 .auth-row-end .link-btn{font-size:13.5px}
 .reset-code-input{letter-spacing:.35em;font-size:20px;font-weight:700;text-align:center}
+
+/* ── v19 design-polish pass (17 reel tips), local candidate.
+   Keeps Glacier+Navy clean surfaces + dense stars; no extra glass. ── */
+:root,[data-theme="dark"]{
+  /* 1 fewer alignment lines: one gutter / gap / card-pad scale */
+  --gutter:34px;--gutter-phone:16px;--gap:16px;--card-pad:20px;
+  /* 4+10 same-hue muted semantic shades (glacier/navy hue ~214°) */
+  --muted-1:#dcecfb;--muted-2:#b9d6f6;--muted-3:#7fb0e4;--muted-4:#3e7fc4;
+  --danger:#b42318;--danger-soft:rgba(180,35,24,.1);
+  /* 16 tinted shadows (navy, never neutral black on colour) */
+  --shadow-tint:rgba(12,27,72,.55);
+}
+.main{padding:30px var(--gutter) 90px}
+.page{gap:var(--gap)}
+.grid{gap:var(--gap)}
+.card{padding:var(--card-pad)}
+.hero,.page-head{padding-inline:2px}
+.card-head,.kcol-head{align-items:center}
+@media(max-width:920px){.main{padding-left:var(--gutter-phone);padding-right:var(--gutter-phone)}}
+
+/* 15 full screens use svh (stable with mobile browser chrome) */
+.app{min-height:100vh;min-height:100svh}
+.sidebar{height:calc(100vh - 28px);height:calc(100svh - 28px)}
+.auth-wrap{min-height:100vh;min-height:100svh}
+.sheet{max-height:calc(100svh - 32px)}
+@media(max-width:920px){.sheet{max-height:92svh}}
+
+/* 12 nothing scrolls sideways: page never, inner scrollers contained */
+html,body{overflow-x:hidden}
+.main,.page,.grid>*{min-width:0}
+img,svg,video{max-width:100%}
+.seg,.day-tabs,.tt-scroll,.heat-wrap,.j-list .stack-sm{overscroll-behavior-x:contain;scrollbar-width:none}
+.seg::-webkit-scrollbar,.day-tabs::-webkit-scrollbar{display:none}
+
+/* 5 button text never wraps */
+.btn,.seg button,.day-tabs button,.day-chips button,.ttx-strip button,.kactions button,.link-btn{white-space:nowrap}
+.btn{flex:none;max-width:100%}
+.btn>svg{flex:none}
+
+/* 3 animations >=24fps: transform/opacity only for bars & fills */
+.bar-fill{width:100%;transform-origin:left center;transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform}
+.wk-fill,.bfill{height:100%;transform-origin:bottom center;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.ttx-progress i{transition:transform .5s ease;transform-origin:left center}
+.otp-dash{transition:transform .35s,opacity .35s}
+@media(max-width:760px){.bar-fill,.wk-fill,.bfill{will-change:auto}}
+
+/* 6 eased gradients: multi-stop ease curves instead of linear ramps */
+body{background:radial-gradient(120% 62% at 50% 118%,rgba(255,255,255,.55) 0%,rgba(255,255,255,.34) 24%,rgba(255,255,255,.16) 44%,rgba(255,255,255,.05) 60%,rgba(255,255,255,0) 72%),linear-gradient(180deg,#62a7ea 0%,#74b3ee 26%,#8fc2f2 52%,#aed4f8 76%,#c4e0fb 100%)}
+.bg{background:radial-gradient(115% 58% at 50% 116%,rgba(255,255,255,.6) 0%,rgba(255,255,255,.38) 26%,rgba(255,255,255,.18) 46%,rgba(255,255,255,.05) 62%,rgba(255,255,255,0) 74%),linear-gradient(180deg,#62a7ea 0%,#74b3ee 28%,#8fc2f2 55%,#aed4f8 78%,#c4e0fb 100%)}
+.glass,.card,.kpi,.quick{background:linear-gradient(160deg,#ffffff 0%,#f4f9fe 46%,#e8f3fe 100%)}
+.auth-card{background:linear-gradient(155deg,#ffffff 0%,#f2f8fe 48%,#dcecfb 100%)}
+.wk-fill,.bfill{background:linear-gradient(180deg,#3e7fc4 0%,#2a5fa3 55%,#0c1b48 100%)}
+
+/* 7 slashed zeros + tabular figures in code-like text */
+.otp-digit,.otp-input,.reset-code-input,kbd,.ttx-entry-time,.ttr-time,.kdate,.cal-num,.tt-times span,input[inputmode="numeric"]{
+  font-variant-numeric:tabular-nums slashed-zero;
+  font-feature-settings:"tnum" 1,"zero" 1;
+}
+body{font-variant-numeric:tabular-nums}
+
+/* 8 fade overlaps as a group (isolation + group opacity, no double-dark seams) */
+.page,.auth-card,.sheet,.tabbar{isolation:isolate}
+.sheet-backdrop{animation:fade-in .2s ease both}
+.banner,.sync-banner{animation:fade-in .25s ease both}
+
+/* 9 highlights stick out past the text (active nav pill extends beyond label) */
+.nav-item{position:relative}
+.nav-item.active{margin-inline:-4px;padding-inline:16px}
+.tab.active{margin-inline:2px}
+.seg button.on{box-shadow:0 2px 8px var(--shadow-tint),0 0 0 2px rgba(255,255,255,.35)}
+::selection{background:#0c1b48;color:#fff;padding-inline:.15em}
+
+/* 11 focus ring always visible (incl. on navy sidebar / white cards) */
+:focus-visible{outline:3px solid #0c1b48;outline-offset:2px}
+.sidebar :focus-visible,.tab.active:focus-visible,.btn-primary:focus-visible{outline:3px solid #ffffff;box-shadow:0 0 0 5px rgba(12,27,72,.65)}
+.input:focus-visible{outline:3px solid rgba(12,27,72,.75);outline-offset:1px}
+
+/* 13 no thin small text: floor size/weight for microcopy */
+.tiny,kbd,.tab,.wk,.bval,.tt-times span,.ttx-ring small,.ttx-strip button small{font-size:12px;font-weight:600}
+.small,.field-hint,.field-label{font-size:12.5px}
+.eyebrow{font-size:12px;font-weight:700}
+.muted,.small{font-weight:500}
+.tab{font-size:12px}
+
+/* 14 urgency in words, not just red: icon + label on missed/overdue */
+.badge-miss,.chip-miss{color:var(--danger);background:var(--danger-soft);border:1px solid rgba(180,35,24,.35);font-weight:700}
+.badge-miss::before{content:"⚠ ";font-weight:800}
+.chip-miss::before{content:"⚠ "}
+.overdue h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* 16 tinted shadows on colour surfaces */
+.card,.kpi,.quick,.kcol,.banner{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 52px -20px var(--shadow-tint)}
+.btn-primary,.fab,.tab.active,.nav-item.active{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -14px var(--shadow-tint)}
+.kcard{box-shadow:0 14px 30px -20px var(--shadow-tint)}
+.sheet,.auth-card{box-shadow:0 36px 88px -24px rgba(12,27,72,.7)}
+
+/* 17 hanging quote marks (applies wherever quoted text appears) */
+blockquote,.quote{text-indent:-.45em;hanging-punctuation:first last}
+blockquote::before,.quote::before{content:"“";margin-left:-.45em}
+.j-item p,.empty p{hanging-punctuation:first last}

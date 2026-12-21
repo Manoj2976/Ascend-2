@@ -79,7 +79,7 @@ function WeekChart({ diet, today, target }) {
             <span className="bval">{d.logged ? Math.round(d.kcal) : "–"}</span>
             <div className="btrack">
               <i className="t-mark" style={{ bottom: `${(target / max) * 100}%` }} />
-              <div className="bfill" style={{ height: `${d.logged ? Math.max(4, (d.kcal / max) * 100) : 0}%` }} />
+              <div className="bfill" style={{ transform: `scaleY(${d.logged ? Math.max(0.04, Math.min(1, d.kcal / max)) : 0})` }} />
             </div>
             <span className="blabel">{fmtDate(d.key, { weekday: "short" })}</span>
           </div>
