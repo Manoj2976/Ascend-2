@@ -310,7 +310,9 @@ export default function Timetable() {
           ) : (
             <>
               <div className="ttx-day-head"><h4>{DAY_LONG[day]} route{day === now.getDay() ? " · Today" : ""}</h4><button type="button" className="btn btn-ghost btn-sm" onClick={() => onAdd(day)}><Plus size={14} /> Add</button></div>
-              <DayRoute tt={tt} day={day} now={now} onAdd={onAdd} onEdit={onEdit} />
+              {/* key={day}: fresh mount per day so stations always paint
+                  their text after switching days (no stale skipped render) */}
+              <DayRoute key={day} tt={tt} day={day} now={now} onAdd={onAdd} onEdit={onEdit} />
             </>
           )}
           <p className="ttx-hint"><Clock size={13} aria-hidden /> Tap any station to edit or delete it. Class &amp; Lab entries can send a Telegram heads-up before they start.</p>

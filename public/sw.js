@@ -1,7 +1,7 @@
 /* Ascend service worker: notifications/Web Push + reliable app updates.
    Bump SW_VERSION on every release that must reach installed PWAs promptly;
    the byte change is what makes browsers install the new worker. */
-const SW_VERSION = "2026-12-21-phone-perf";
+const SW_VERSION = "2026-12-21-timetable-day-fix";
 const CACHE_NAME = `ascend-shell-${SW_VERSION}`;
 
 self.addEventListener("install", () => {
