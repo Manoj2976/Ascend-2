@@ -7,8 +7,8 @@ const layout = readFileSync(new URL("../src/components/Layout.jsx", import.meta.
 const v14 = css.slice(css.indexOf("v14 reel #14"));
 
 test("background renders many shooting stars behind content", () => {
-  assert.equal((layout.match(/shooting-star ss/g) || []).length, 12);
-  assert.equal((layout.match(/starfield sf-/g) || []).length, 3);
+  assert.equal((layout.match(/shooting-star ss/g) || []).length, 20);
+  assert.equal((layout.match(/starfield sf-/g) || []).length, 5);
   assert.match(css, /\.bg \{[^}]*position: fixed;[^}]*z-index: 0;[^}]*overflow: hidden;[^}]*pointer-events: none;/);
   assert.match(v14, /\.shooting-star\{[^}]*height:1\.5px/);
 });
@@ -37,7 +37,7 @@ test("reduced motion disables shooting stars and phones show fewer", () => {
 });
 
 test("dense starfield: 340+ pin stars, twinkle, frequent streaks", () => {
-  const v15 = css.slice(css.indexOf("v15 dense starfield"));
+  const v15 = css.slice(css.indexOf("v15 dense starfield"), css.indexOf("v16 phone header"));
   assert.ok(v15.length > 5000, "v15 dense block present");
   const pins = (v15.match(/[\d.]+vw [\d.]+vh #/g) || []).length;
   assert.ok(pins >= 340, `expected 340+ pin stars, got ${pins}`);

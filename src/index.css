@@ -2423,3 +2423,480 @@ button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent;tou
   .ttx-strip button:hover{background:transparent}
   .ttx-strip button.on:hover{background:#0c1b48;color:#ffffff}
 }
+
+/* ── v22 more stars (Manoj, 2026-12-21 night): pin field 352 -> 712.
+   Two extra STATIC box-shadow layers (painted once, composited; no
+   animation/twinkle on any device, so phone scroll cost is unchanged)
+   + 4 extra streaks on larger screens only (phone keeps its 6).
+   Stars stay behind content (.bg z-index:-1); cards/headers opaque,
+   so readability is untouched. Reduced motion stills streaks as before;
+   hidden-app pause (html.anim-paused) already covers .bg children. ── */
+.sf-dust{width:1px;height:1px;opacity:.85;box-shadow:
+    74.5vw 4.6vh #ffffff66,
+    5.8vw 76.4vh #0c1b482e,
+    86.8vw 39.8vh #0c1b482e,
+    28.2vw 66.8vh #0c1b482e,
+    88.5vw 68.1vh #0c1b482e,
+    16.2vw 37.9vh #ffffff66,
+    90.0vw 26.6vh #eaf4ff99,
+    7.6vw 47.0vh #ffffff8c,
+    21.3vw 12.7vh #0c1b482e,
+    74.8vw 11.2vh #eaf4ff99,
+    4.5vw 32.4vh #ffffff73,
+    73.7vw 78.4vh #eaf4ff99,
+    23.7vw 18.0vh #ffffff8c,
+    89.4vw 13.0vh #ffffff59,
+    27.3vw 2.3vh #ffffff73,
+    22.5vw 87.9vh #ffffff8c,
+    37.0vw 2.6vh #ffffff59,
+    98.0vw 93.6vh #0c1b482e,
+    79.4vw 45.6vh #eaf4ff99,
+    34.9vw 57.2vh #0c1b482e,
+    59.5vw 76.2vh #ffffff8c,
+    45.9vw 37.0vh #eaf4ff99,
+    6.5vw 13.9vh #ffffff59,
+    16.8vw 80.3vh #0c1b482e,
+    41.7vw 70.3vh #ffffff59,
+    4.7vw 4.4vh #eaf4ff99,
+    4.2vw 33.2vh #ffffff66,
+    2.8vw 34.0vh #ffffff66,
+    14.2vw 28.5vh #ffffff66,
+    35.5vw 18.0vh #eaf4ff99,
+    45.9vw 44.7vh #0c1b482e,
+    73.5vw 6.8vh #ffffff73,
+    54.6vw 48.6vh #ffffff73,
+    62.1vw 93.3vh #ffffff66,
+    97.5vw 47.6vh #ffffff66,
+    40.8vw 32.0vh #ffffff66,
+    35.9vw 48.8vh #ffffff8c,
+    0.4vw 97.3vh #ffffff73,
+    48.3vw 2.8vh #0c1b482e,
+    61.1vw 37.3vh #eaf4ff99,
+    0.3vw 3.1vh #ffffff73,
+    14.6vw 80.1vh #ffffff59,
+    5.3vw 85.1vh #ffffff73,
+    55.0vw 64.2vh #0c1b482e,
+    71.1vw 38.3vh #ffffff59,
+    21.3vw 28.5vh #0c1b482e,
+    40.5vw 86.3vh #ffffff8c,
+    3.7vw 4.0vh #ffffff59,
+    42.6vw 14.1vh #ffffff8c,
+    24.3vw 9.3vh #eaf4ff99,
+    92.1vw 58.1vh #ffffff59,
+    51.3vw 76.1vh #eaf4ff99,
+    26.8vw 0.4vh #ffffff59,
+    49.0vw 31.3vh #ffffff73,
+    77.0vw 22.4vh #ffffff8c,
+    18.9vw 0.2vh #ffffff73,
+    9.4vw 24.4vh #ffffff66,
+    9.7vw 75.4vh #eaf4ff99,
+    73.7vw 28.8vh #ffffff66,
+    10.4vw 25.6vh #0c1b482e,
+    81.5vw 15.0vh #0c1b482e,
+    95.1vw 25.8vh #eaf4ff99,
+    44.8vw 58.0vh #ffffff59,
+    39.3vw 46.9vh #ffffff8c,
+    20.8vw 94.0vh #ffffff66,
+    69.3vw 9.2vh #ffffff73,
+    21.5vw 14.3vh #ffffff73,
+    21.8vw 45.5vh #eaf4ff99,
+    63.8vw 81.9vh #ffffff59,
+    68.5vw 36.5vh #eaf4ff99,
+    40.1vw 33.6vh #ffffff8c,
+    90.4vw 20.2vh #eaf4ff99,
+    37.9vw 98.5vh #eaf4ff99,
+    45.9vw 72.5vh #ffffff73,
+    57.4vw 64.7vh #ffffff73,
+    97.1vw 61.8vh #ffffff73,
+    25.5vw 64.0vh #ffffff8c,
+    36.9vw 36.5vh #0c1b482e,
+    15.3vw 4.2vh #ffffff8c,
+    69.9vw 80.4vh #0c1b482e,
+    74.8vw 5.0vh #0c1b482e,
+    20.5vw 88.6vh #0c1b482e,
+    90.2vw 14.1vh #ffffff66,
+    44.7vw 46.9vh #ffffff59,
+    50.1vw 88.0vh #0c1b482e,
+    74.3vw 52.1vh #ffffff8c,
+    46.3vw 25.8vh #eaf4ff99,
+    55.7vw 59.4vh #eaf4ff99,
+    87.2vw 15.4vh #ffffff66,
+    55.6vw 44.1vh #ffffff8c,
+    77.6vw 89.9vh #0c1b482e,
+    91.5vw 95.5vh #ffffff73,
+    60.0vw 76.0vh #0c1b482e,
+    27.2vw 16.1vh #0c1b482e,
+    93.7vw 22.7vh #ffffff8c,
+    43.1vw 62.4vh #0c1b482e,
+    27.3vw 26.2vh #ffffff66,
+    78.7vw 38.1vh #ffffff59,
+    88.0vw 91.5vh #ffffff59,
+    46.5vw 88.0vh #eaf4ff99,
+    69.0vw 72.7vh #eaf4ff99,
+    32.5vw 38.0vh #ffffff59,
+    61.0vw 33.9vh #ffffff8c,
+    6.2vw 79.5vh #ffffff66,
+    37.5vw 90.1vh #0c1b482e,
+    34.2vw 18.9vh #ffffff66,
+    97.1vw 52.0vh #0c1b482e,
+    73.2vw 98.5vh #ffffff66,
+    7.2vw 56.6vh #eaf4ff99,
+    15.7vw 62.9vh #ffffff73,
+    64.1vw 93.5vh #eaf4ff99,
+    80.2vw 5.4vh #0c1b482e,
+    32.1vw 43.2vh #eaf4ff99,
+    85.5vw 70.8vh #eaf4ff99,
+    85.0vw 34.2vh #eaf4ff99,
+    89.8vw 41.8vh #ffffff59,
+    75.3vw 39.4vh #ffffff8c,
+    89.6vw 69.7vh #ffffff66,
+    9.4vw 84.7vh #eaf4ff99,
+    37.6vw 15.8vh #ffffff66,
+    88.5vw 6.4vh #ffffff8c,
+    49.7vw 58.9vh #0c1b482e,
+    72.5vw 46.6vh #ffffff73,
+    61.0vw 93.2vh #ffffff59,
+    71.3vw 70.2vh #ffffff66,
+    19.0vw 57.1vh #ffffff8c,
+    35.9vw 92.6vh #ffffff8c,
+    92.3vw 22.1vh #ffffff73,
+    7.6vw 52.2vh #ffffff73,
+    31.8vw 36.9vh #ffffff8c,
+    60.6vw 45.9vh #0c1b482e,
+    87.7vw 22.2vh #ffffff59,
+    35.9vw 66.4vh #ffffff8c,
+    81.4vw 0.2vh #0c1b482e,
+    4.6vw 16.3vh #0c1b482e,
+    26.1vw 98.7vh #0c1b482e,
+    97.0vw 70.1vh #ffffff8c,
+    98.2vw 83.8vh #0c1b482e,
+    97.0vw 30.5vh #0c1b482e,
+    23.0vw 8.4vh #eaf4ff99,
+    1.5vw 10.6vh #ffffff66,
+    12.9vw 92.3vh #0c1b482e,
+    67.3vw 49.7vh #ffffff59,
+    78.3vw 60.7vh #ffffff59,
+    63.0vw 79.4vh #ffffff73,
+    21.2vw 73.0vh #ffffff73,
+    12.9vw 56.2vh #ffffff59,
+    65.9vw 51.3vh #0c1b482e,
+    40.0vw 7.2vh #0c1b482e,
+    39.2vw 73.0vh #ffffff73,
+    21.1vw 2.0vh #ffffff66,
+    53.0vw 36.0vh #0c1b482e,
+    74.9vw 13.7vh #ffffff73,
+    58.9vw 26.0vh #ffffff8c,
+    86.0vw 37.8vh #ffffff59,
+    95.8vw 11.4vh #ffffff59,
+    43.0vw 3.7vh #ffffff8c,
+    32.1vw 24.5vh #ffffff66,
+    8.1vw 51.0vh #ffffff66,
+    75.6vw 72.3vh #ffffff66,
+    78.7vw 14.2vh #0c1b482e,
+    30.9vw 71.4vh #eaf4ff99,
+    23.4vw 50.0vh #ffffff66,
+    3.4vw 71.5vh #ffffff66,
+    56.2vw 4.6vh #ffffff8c,
+    81.9vw 75.3vh #ffffff59,
+    41.5vw 91.9vh #0c1b482e,
+    45.8vw 86.7vh #0c1b482e,
+    97.5vw 70.2vh #0c1b482e,
+    26.5vw 35.3vh #eaf4ff99,
+    40.5vw 53.9vh #ffffff8c,
+    24.4vw 93.1vh #ffffff59,
+    93.3vw 43.7vh #ffffff59,
+    96.2vw 4.6vh #ffffff66,
+    34.9vw 27.9vh #ffffff8c,
+    71.5vw 89.7vh #ffffff8c,
+    85.0vw 31.4vh #eaf4ff99,
+    48.7vw 42.5vh #0c1b482e,
+    98.2vw 90.5vh #eaf4ff99,
+    9.4vw 26.9vh #eaf4ff99,
+    20.5vw 22.3vh #0c1b482e,
+    22.0vw 71.3vh #ffffff8c,
+    49.5vw 46.4vh #eaf4ff99,
+    5.5vw 15.5vh #eaf4ff99,
+    31.0vw 40.1vh #eaf4ff99,
+    27.0vw 63.3vh #eaf4ff99,
+    85.3vw 88.6vh #eaf4ff99,
+    32.7vw 33.6vh #ffffff59,
+    24.5vw 35.4vh #ffffff73,
+    57.0vw 44.5vh #ffffff8c,
+    20.1vw 32.1vh #0c1b482e,
+    11.3vw 60.2vh #ffffff59,
+    29.3vw 23.7vh #ffffff66,
+    41.2vw 75.1vh #ffffff59,
+    62.6vw 47.0vh #eaf4ff99,
+    77.5vw 50.8vh #ffffff8c,
+    58.1vw 18.0vh #ffffff59,
+    67.8vw 16.6vh #ffffff59,
+    84.9vw 66.5vh #ffffff66,
+    32.9vw 10.2vh #ffffff59,
+    9.9vw 14.0vh #ffffff66,
+    33.5vw 1.8vh #ffffff66,
+    59.6vw 62.9vh #ffffff73,
+    69.5vw 34.7vh #eaf4ff99,
+    32.1vw 82.5vh #ffffff59,
+    97.6vw 80.4vh #ffffff66,
+    99.6vw 28.0vh #ffffff59,
+    18.7vw 35.2vh #eaf4ff99,
+    13.3vw 17.4vh #ffffff66,
+    75.5vw 94.3vh #ffffff73,
+    38.2vw 88.4vh #ffffff8c,
+    22.0vw 72.3vh #0c1b482e,
+    25.3vw 47.3vh #ffffff66,
+    13.5vw 45.3vh #eaf4ff99,
+    20.2vw 93.3vh #eaf4ff99,
+    53.8vw 47.2vh #ffffff8c,
+    30.8vw 17.2vh #ffffff8c,
+    49.1vw 89.9vh #ffffff73,
+    51.2vw 24.6vh #ffffff59,
+    57.6vw 79.7vh #ffffff66,
+    15.3vw 67.7vh #ffffff8c,
+    77.3vw 73.3vh #ffffff73,
+    45.9vw 82.0vh #ffffff8c,
+    63.6vw 85.7vh #ffffff66,
+    64.7vw 9.6vh #ffffff59,
+    3.4vw 70.8vh #ffffff73,
+    81.7vw 47.6vh #eaf4ff99,
+    57.0vw 69.4vh #ffffff59,
+    99.8vw 27.3vh #ffffff73,
+    62.8vw 95.9vh #ffffff66,
+    83.7vw 21.3vh #ffffff73,
+    66.1vw 45.4vh #0c1b482e,
+    24.4vw 66.5vh #ffffff66,
+    98.8vw 5.9vh #ffffff59,
+    72.2vw 29.1vh #ffffff59,
+    51.6vw 10.4vh #eaf4ff99,
+    30.1vw 50.7vh #0c1b482e,
+    82.3vw 93.5vh #ffffff73,
+    39.0vw 75.8vh #ffffff59,
+    28.5vw 55.6vh #eaf4ff99}
+.sf-spark{width:2px;height:2px;opacity:.95;box-shadow:
+    27.5vw 0.5vh #eaf4ff,
+    86.5vw 79.3vh #eaf4ff,
+    97.8vw 14.0vh #d6ebff,
+    41.1vw 87.5vh #ffffff,
+    83.7vw 75.8vh #d6ebff,
+    97.4vw 27.4vh #d6ebff,
+    30.4vw 1.5vh #ffffffe6,
+    67.7vw 37.9vh #ffffffe6,
+    22.3vw 69.0vh #d6ebff,
+    40.4vw 91.8vh #d6ebff,
+    83.4vw 70.8vh #ffffffe6,
+    88.1vw 94.1vh #ffffffe6,
+    49.6vw 85.3vh #ffffffcc,
+    57.5vw 75.5vh #ffffffcc,
+    58.9vw 7.6vh #eaf4ff,
+    35.3vw 63.1vh #ffffffcc,
+    8.6vw 83.0vh #ffffffe6,
+    27.2vw 31.8vh #eaf4ff,
+    91.0vw 75.2vh #d6ebff,
+    62.2vw 7.8vh #ffffff,
+    37.8vw 68.4vh #d6ebff,
+    32.7vw 39.4vh #eaf4ff,
+    90.0vw 25.1vh #ffffff,
+    91.4vw 20.6vh #d6ebff,
+    84.4vw 14.6vh #d6ebff,
+    32.5vw 5.3vh #ffffffe6,
+    24.4vw 99.0vh #d6ebff,
+    67.8vw 12.8vh #ffffff,
+    55.4vw 67.4vh #ffffffe6,
+    7.6vw 87.9vh #ffffffcc,
+    23.4vw 79.6vh #eaf4ff,
+    25.4vw 27.2vh #eaf4ff,
+    52.5vw 35.5vh #ffffff,
+    55.8vw 72.1vh #ffffffe6,
+    8.8vw 82.8vh #d6ebff,
+    4.1vw 68.8vh #ffffffe6,
+    60.5vw 93.1vh #ffffff,
+    30.4vw 31.3vh #d6ebff,
+    88.5vw 16.8vh #ffffff,
+    22.7vw 88.0vh #ffffffcc,
+    34.2vw 61.9vh #ffffffcc,
+    86.1vw 88.6vh #ffffffcc,
+    80.9vw 84.4vh #eaf4ff,
+    50.5vw 56.1vh #ffffffcc,
+    79.4vw 73.1vh #ffffffcc,
+    60.6vw 61.6vh #d6ebff,
+    13.5vw 73.6vh #ffffffe6,
+    11.8vw 62.8vh #ffffffe6,
+    60.2vw 71.4vh #eaf4ff,
+    97.2vw 13.6vh #ffffff,
+    66.1vw 88.1vh #eaf4ff,
+    47.0vw 83.8vh #ffffff,
+    18.9vw 19.1vh #ffffff,
+    51.9vw 88.9vh #ffffff,
+    76.2vw 18.4vh #ffffffe6,
+    67.5vw 64.4vh #ffffffe6,
+    46.0vw 54.5vh #ffffffcc,
+    8.8vw 73.4vh #ffffffcc,
+    23.6vw 85.0vh #ffffff,
+    85.2vw 27.6vh #ffffffe6,
+    40.4vw 71.6vh #eaf4ff,
+    70.7vw 97.5vh #ffffffe6,
+    25.3vw 51.7vh #ffffffcc,
+    95.5vw 45.1vh #ffffff,
+    42.7vw 91.9vh #ffffffcc,
+    86.6vw 24.9vh #eaf4ff,
+    10.9vw 26.4vh #eaf4ff,
+    94.8vw 3.7vh #ffffffe6,
+    92.6vw 71.8vh #d6ebff,
+    29.7vw 98.7vh #eaf4ff,
+    23.3vw 26.8vh #d6ebff,
+    44.0vw 51.8vh #ffffffcc,
+    95.2vw 54.4vh #eaf4ff,
+    58.4vw 98.8vh #ffffffe6,
+    26.3vw 17.4vh #d6ebff,
+    8.5vw 34.3vh #ffffff,
+    86.7vw 90.2vh #ffffffe6,
+    84.8vw 23.6vh #ffffffcc,
+    2.0vw 89.5vh #ffffff,
+    44.4vw 7.7vh #ffffff,
+    30.1vw 78.6vh #ffffffcc,
+    37.7vw 12.6vh #ffffff,
+    11.4vw 19.5vh #eaf4ff,
+    77.9vw 44.6vh #ffffff,
+    37.2vw 52.9vh #d6ebff,
+    56.8vw 1.0vh #eaf4ff,
+    40.5vw 30.2vh #d6ebff,
+    0.6vw 52.3vh #ffffffcc,
+    65.6vw 62.6vh #ffffff,
+    57.7vw 84.4vh #d6ebff,
+    63.0vw 7.7vh #ffffff,
+    8.7vw 70.9vh #ffffffe6,
+    90.6vw 22.2vh #ffffffcc,
+    80.1vw 91.8vh #ffffffcc,
+    75.5vw 29.5vh #ffffffe6,
+    86.8vw 63.5vh #ffffff,
+    0.3vw 87.7vh #ffffffcc,
+    11.1vw 75.0vh #d6ebff,
+    33.9vw 39.0vh #ffffff,
+    55.2vw 87.3vh #ffffff,
+    29.0vw 51.7vh #ffffffe6,
+    84.3vw 4.1vh #eaf4ff,
+    75.1vw 87.4vh #ffffffcc,
+    65.0vw 62.9vh #ffffffe6,
+    54.2vw 16.9vh #eaf4ff,
+    16.6vw 11.8vh #d6ebff,
+    48.7vw 81.0vh #d6ebff,
+    13.2vw 53.8vh #d6ebff,
+    53.0vw 13.7vh #eaf4ff,
+    47.5vw 1.4vh #ffffffe6,
+    0.9vw 31.9vh #ffffff,
+    43.6vw 27.0vh #ffffffe6,
+    49.8vw 67.8vh #ffffffe6,
+    32.8vw 77.9vh #eaf4ff,
+    39.7vw 86.8vh #ffffffe6,
+    3.0vw 52.9vh #ffffff,
+    6.1vw 60.6vh #eaf4ff,
+    60.1vw 21.3vh #ffffffe6,
+    46.3vw 21.3vh #ffffff,
+    45.4vw 70.0vh #ffffffe6}
+.ss13{top:18%;left:72%;--len:135px;--travel:36vw;--dur:8.4s;--delay:-2.9s;height:1px}
+.ss14{top:38%;left:88%;--len:165px;--travel:44vw;--dur:9.6s;--delay:-6.4s}
+.ss15{top:8%;left:40%;--len:115px;--travel:32vw;--dur:7.6s;--delay:-5.1s;height:1px}
+.ss16{top:56%;left:98%;--len:145px;--travel:38vw;--dur:10.2s;--delay:-1.8s}
+@media(max-width:640px){
+  /* phone: same 6 streaks as before, extra ones off; dust slightly softer */
+  .ss13,.ss14,.ss15,.ss16{display:none}
+  .sf-dust{opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  .shooting-star{display:none;animation:none}
+}
+
+/* ── v23 white lightning stars (Manoj, 2026-12-21 night): "white
+   lightning stars more". On top of v22's 712 pin stars, the shooting
+   streaks go from thin navy-tinted hairlines (near-invisible on the
+   glacier sky) to bright WHITE lightning: thicker white core, glowing
+   white head, a forked branch tail (::before), longer streaks, shorter
+   cycles + a longer visible window so several are in flight at once.
+   20 streaks laptop/iPad, 8 on phones. Transform/opacity only, no
+   filter/backdrop blur; phone glow is a small static shadow inside the
+   moving layer, so scroll stays compositor-only. A whisper of navy on
+   the top/bottom edge keeps white readable on the pale lower sky.
+   Behind content (.bg z-index:-1); reduced motion + hidden-app pause
+   (html.anim-paused) still apply. ── */
+.shooting-star{--star:#ffffff;--star-core:#ffffff;height:3px;border-radius:999px;
+  background:
+    linear-gradient(180deg,rgba(12,27,72,.20),rgba(12,27,72,0) 38%,rgba(12,27,72,0) 62%,rgba(12,27,72,.20)),
+    linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.22) 26%,rgba(255,255,255,.78) 60%,#ffffff 88%,#ffffff 100%)}
+/* forked lightning branch trailing off the main bolt */
+.shooting-star::before{content:"";position:absolute;right:16%;top:1px;width:58%;height:1.5px;
+  border-radius:999px;transform:rotate(8deg);transform-origin:right center;opacity:.8;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 55%,#ffffff 100%)}
+/* bright white head with halo */
+.shooting-star::after{width:6px;height:6px;right:-2px;background:#ffffff;
+  box-shadow:0 0 0 1px rgba(12,27,72,.16),0 0 7px 2px rgba(255,255,255,.92)}
+[data-theme="dark"] .shooting-star{--star:#ffffff;--star-core:#ffffff}
+
+/* v23 >=60fps guarantee (measured): the twinkle opacity animation on
+   the mid/bright pin layers repainted hundreds of box-shadows every
+   frame, and backdrop-blur under opaque white/navy surfaces re-blurred
+   every card on every streak frame — together they dragged laptop
+   headless to ~15fps. Pin layers are now static on every device (the
+   lightning provides the motion) and the invisible blur is removed at
+   every width, exactly as v20 did for phones. No pixel change: the
+   surfaces are opaque gradients. */
+.sf-mid,.sf-bright{animation:none;will-change:auto}
+.glass,.card,.sidebar,.tabbar,.ttx-card,.ttr-hero,.kpi,.quick,.auth-card,.banner,
+.task,.tt-row,.kcol,.acct,.day-tabs button,.day-chips button,.sheet,.select-menu,
+.otp-half,.sheet-backdrop,.sidebar nav,.menu-item,.streak-card{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.day-tabs button,.day-chips button{background:rgba(255,255,255,.85)}
+.day-tabs button.on,.day-chips button.on{background:#0c1b48}
+.sheet-backdrop{background:rgba(12,27,72,.68)}
+
+/* longer, faster, more often in flight: cycles 5.2–7.8s (was 7–10.5s) */
+.ss1{top:6%;left:74%;--len:260px;--travel:54vw;--dur:6.2s;--delay:-.4s;height:3px}
+.ss2{top:19%;left:90%;--len:200px;--travel:46vw;--dur:7.1s;--delay:-3.1s;height:2.5px}
+.ss3{top:37%;left:66%;--len:230px;--travel:50vw;--dur:6.6s;--delay:-5.2s;height:3px}
+.ss4{top:2%;left:54%;--len:180px;--travel:42vw;--dur:7.8s;--delay:-1.8s;height:2.5px}
+.ss5{top:55%;left:84%;--len:210px;--travel:48vw;--dur:6.9s;--delay:-4.6s;height:3px}
+.ss6{top:29%;left:100%;--len:170px;--travel:40vw;--dur:7.4s;--delay:-.9s;height:2px}
+.ss7{top:12%;left:58%;--len:240px;--travel:52vw;--dur:5.8s;--delay:-2.6s;height:3px}
+.ss8{top:46%;left:96%;--len:190px;--travel:44vw;--dur:7s;--delay:-5.8s;height:2.5px}
+.ss9{top:4%;left:88%;--len:320px;--travel:58vw;--dur:6.4s;--delay:-1.2s;height:3.5px}
+.ss10{top:64%;left:78%;--len:175px;--travel:42vw;--dur:6.1s;--delay:-3.9s;height:2px}
+.ss11{top:25%;left:46%;--len:215px;--travel:48vw;--dur:7.6s;--delay:-6.3s;height:2.5px}
+.ss12{top:72%;left:104%;--len:225px;--travel:50vw;--dur:6.8s;--delay:-2.2s;height:3px}
+.ss13{top:16%;left:70%;--len:205px;--travel:46vw;--dur:6s;--delay:-4.1s;height:2.5px}
+.ss14{top:40%;left:92%;--len:265px;--travel:54vw;--dur:7.2s;--delay:-.2s;height:3px}
+.ss15{top:8%;left:40%;--len:185px;--travel:44vw;--dur:5.6s;--delay:-3.4s;height:2px}
+.ss16{top:58%;left:100%;--len:235px;--travel:50vw;--dur:7.5s;--delay:-5.5s;height:3px}
+.ss17{top:33%;left:80%;--len:250px;--travel:52vw;--dur:5.4s;--delay:-1.5s;height:3px}
+.ss18{top:50%;left:60%;--len:195px;--travel:45vw;--dur:6.7s;--delay:-4.9s;height:2.5px}
+.ss19{top:10%;left:96%;--len:280px;--travel:56vw;--dur:5.2s;--delay:-2.9s;height:3.5px}
+.ss20{top:68%;left:88%;--len:215px;--travel:48vw;--dur:6.3s;--delay:-.7s;height:2.5px}
+/* electric flicker + longer visible window (~35% of each cycle, so
+   roughly 7 in flight on laptop, ~3 on phone at any moment) */
+@keyframes shooting-star{
+  0%{opacity:0;transform:rotate(148deg) translate3d(0,0,0)}
+  3%{opacity:1}
+  11%{opacity:.84}
+  15%{opacity:1}
+  25%{opacity:.9}
+  31%{opacity:1}
+  38%,100%{opacity:0;transform:rotate(148deg) translate3d(var(--travel,48vw),0,0)}
+}
+@media(max-width:640px){
+  /* phone: 8 white lightning streaks (was 6), still long + bright;
+     the other 12 stay off. Small static head glow, no will-change,
+     no blur — compositor transform/opacity only. */
+  .ss3,.ss5,.ss6,.ss8,.ss10,.ss12,.ss13,.ss14,.ss15,.ss16,.ss18,.ss20{display:none}
+  .ss1,.ss2,.ss4,.ss7,.ss9,.ss11,.ss17,.ss19{display:block;will-change:auto;--travel:82vw}
+  .ss1{top:5%;left:82%;--len:190px;height:3px}
+  .ss2{top:17%;left:96%;--len:155px;height:2.5px}
+  .ss4{top:2%;left:60%;--len:145px;height:2.5px}
+  .ss7{top:10%;left:68%;--len:175px;height:3px}
+  .ss9{top:3%;left:94%;--len:225px;height:3.5px}
+  .ss11{top:25%;left:54%;--len:160px;height:2.5px}
+  .ss17{top:34%;left:86%;--len:185px;height:3px}
+  .ss19{top:13%;left:102%;--len:205px;height:3px}
+  .shooting-star::after{width:5px;height:5px;
+    box-shadow:0 0 0 1px rgba(12,27,72,.14),0 0 7px 2px rgba(255,255,255,.9)}
+}
+@media(prefers-reduced-motion:reduce){
+  .shooting-star{display:none;animation:none}
+}

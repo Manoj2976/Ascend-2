@@ -57,7 +57,9 @@ export const Background = memo(function Background() {
       <span className="blob b3" />
       <span className="blob b4" />
       <span className="starfield sf-far" />
+      <span className="starfield sf-dust" />
       <span className="starfield sf-mid" />
+      <span className="starfield sf-spark" />
       <span className="starfield sf-bright" />
       <span className="shooting-star ss1" />
       <span className="shooting-star ss2" />
@@ -71,6 +73,14 @@ export const Background = memo(function Background() {
       <span className="shooting-star ss10" />
       <span className="shooting-star ss11" />
       <span className="shooting-star ss12" />
+      <span className="shooting-star ss13" />
+      <span className="shooting-star ss14" />
+      <span className="shooting-star ss15" />
+      <span className="shooting-star ss16" />
+      <span className="shooting-star ss17" />
+      <span className="shooting-star ss18" />
+      <span className="shooting-star ss19" />
+      <span className="shooting-star ss20" />
     </div>
   );
 });
