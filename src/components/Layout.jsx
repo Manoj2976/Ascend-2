@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   BarChart3,
@@ -38,7 +38,7 @@ export const NAV = [
   { to: "/settings", icon: Settings, label: "Settings" },
 ];
 
-export function Background() {
+export const Background = memo(function Background() {
   // Pause star/twinkle animation while the app is hidden (battery + lag).
   useEffect(() => {
     const onVis = () =>
@@ -73,7 +73,7 @@ export function Background() {
       <span className="shooting-star ss12" />
     </div>
   );
-}
+});
 
 export function Sidebar() {
   const { state } = useStore();
@@ -142,7 +142,7 @@ const TABS = [
 ];
 const MORE_PATHS = ["/more", "/timetable", "/diet", "/journal", "/insights", "/placement", "/settings"];
 
-export function TabBar() {
+export const TabBar = memo(function TabBar() {
   const { pathname } = useLocation();
   const moreActive = MORE_PATHS.includes(pathname);
   return (
@@ -173,13 +173,13 @@ export function TabBar() {
       </NavLink>
     </nav>
   );
-}
+});
 
-export function Fab() {
+export const Fab = memo(function Fab() {
   const { openTask } = useUI();
   return (
     <button className="fab" onClick={() => openTask()} aria-label="New task">
       <Plus size={26} />
     </button>
   );
-}
+});

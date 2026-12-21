@@ -8,8 +8,16 @@ const NowCtx = createContext(new Date());
 export function NowProvider({ children }) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    // every 10s is plenty (the UI shows minutes) and avoids re-rendering every task and the timetable each second
-    const id = setInterval(() => document.visibilityState !== "hidden" && setNow(new Date()), 10000);
+    // UI shows minutes: tick-check every 10s but only publish a new value
+    // when the minute changes, so task rows/timetable re-render 1x/min,
+    // not 6x/min (phone battery + jank).
+    const id = setInterval(() => {
+      if (document.visibilityState === "hidden") return;
+      setNow((prev) => {
+        const next = new Date();
+        return next.getMinutes() === prev.getMinutes() && next.getHours() === prev.getHours() ? prev : next;
+      });
+    }, 10000);
     return () => clearInterval(id);
   }, []);
   return <NowCtx.Provider value={now}>{children}</NowCtx.Provider>;

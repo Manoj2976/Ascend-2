@@ -2362,3 +2362,45 @@ blockquote::before,.quote::before{content:"“";margin-left:-.45em}
   .otp-form{transition:none}
   .otp-form.is-leaving{opacity:1;transform:none}
 }
+
+/* ── v20 phone lag-free pass (Manoj: iPad/laptop OK, phone not OK).
+   Phone-only (<=760px) except tap rules. Look unchanged: surfaces are
+   already opaque white/navy gradients, so backdrop-blur under them was
+   invisible yet forced a re-blur of every card on every streak/scroll
+   frame — the main phone lag source. Removing it changes no pixels. ── */
+button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){
+  .glass,.card,.sidebar,.tabbar,.ttx-card,.ttr-hero,.kpi,.quick,.auth-card,.banner,
+  .task,.tt-row,.kcol,.acct,.day-tabs button,.day-chips button,.sheet,.select-menu,
+  .otp-half,.sheet-backdrop,.sidebar nav,.menu-item,.streak-card{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* translucent chips over the sky get a touch more opacity to keep the
+     same soft look without blur; sheet scrim likewise */
+  .day-tabs button,.day-chips button{background:rgba(255,255,255,.85)}
+  .day-tabs button.on,.day-chips button.on{background:#0c1b48}
+  .sheet-backdrop{background:rgba(12,27,72,.68)}
+  /* smaller soft shadows: big blur radii repaint while scrolling */
+  .card,.kpi,.quick,.kcol,.banner{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px -14px var(--shadow-tint)}
+  .tabbar{box-shadow:0 10px 26px -14px var(--shadow-tint)}
+  .btn-primary,.fab,.tab.active{box-shadow:0 8px 18px -10px var(--shadow-tint)}
+  .sheet,.auth-card{box-shadow:0 18px 44px -20px rgba(12,27,72,.65)}
+  /* page transition: fade only, no whole-page translate layer */
+  .page{animation:page-in-phone .18s ease-out}
+  @keyframes page-in-phone{from{opacity:0}}
+  /* offscreen rows/columns skip rendering until near the viewport */
+  .task,.tt-row{content-visibility:auto;contain-intrinsic-size:auto 68px}
+  .kcol{content-visibility:auto;contain-intrinsic-size:auto 420px}
+  .ttr-station{content-visibility:auto;contain-intrinsic-size:auto 92px}
+  /* streaks: compositor transform only, no glow shadow repaint */
+  .shooting-star{will-change:auto}
+  .shooting-star::after{box-shadow:none}
+  /* body gradient is hidden behind the fixed .bg; solid = cheap overscroll */
+  body{background:#8fc2f2}
+  /* 16px inputs stop iOS auto-zoom on focus (big comfort win) */
+  .input,.input-sm,select.input,textarea.input{font-size:16px}
+  /* sticky touch-hover transforms cause repaint + stuck states */
+  .card:hover,.task:hover,.tt-row:hover,.kcard:hover,.ttr-station:hover{transform:none}
+  /* comfortable tab bar above the home indicator */
+  .tabbar{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}

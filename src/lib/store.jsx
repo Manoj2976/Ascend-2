@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from "react";
 import { todayKey } from "./dates";
 import { isUuid, uid } from "./constants";
 import { DEFAULT_DIET, normalizeDiet } from "./diet";
@@ -188,12 +188,30 @@ const Ctx = createContext(null);
 export function StoreProvider({ children, storageKey = GUEST_KEY, seedName = "" }) {
   const [state, dispatch] = useReducer(reducer, undefined, () => load(storageKey, seedName));
 
+  // Persist debounced: serialising the whole state synchronously on every
+  // edit (typing, ticking) janks phone input. Flush on hide/pagehide so
+  // nothing is lost when the app is closed.
+  const pendingSave = useRef(null);
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch {
-      /* storage full or blocked */
-    }
+    pendingSave.current = state;
+    const write = () => {
+      if (!pendingSave.current) return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(pendingSave.current));
+      } catch {
+        /* storage full or blocked */
+      }
+      pendingSave.current = null;
+    };
+    const id = setTimeout(write, 250);
+    const onHide = () => document.visibilityState === "hidden" && write();
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", write);
+    return () => {
+      clearTimeout(id);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", write);
+    };
   }, [state, storageKey]);
 
   const actions = useMemo(

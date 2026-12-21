@@ -8,11 +8,21 @@ import ReminderEngine from "./components/ReminderEngine";
 import ReminderBanner from "./components/ReminderBanner";
 import SyncBanner from "./components/SyncBanner";
 import { SyncProvider } from "./lib/sync";
-import TaskModal from "./components/TaskModal";
-import GoalModal from "./components/GoalModal";
-import AppModal from "./components/AppModal";
-import TimetableModal from "./components/TimetableModal";
-import FoodModal from "./components/FoodModal";
+// Modals are closed on first paint; keep them (and their icons/forms) out
+// of the initial phone bundle. Warmed during idle below, so first tap is
+// still instant in practice.
+const TaskModal = lazy(() => import("./components/TaskModal"));
+const GoalModal = lazy(() => import("./components/GoalModal"));
+const AppModal = lazy(() => import("./components/AppModal"));
+const TimetableModal = lazy(() => import("./components/TimetableModal"));
+const FoodModal = lazy(() => import("./components/FoodModal"));
+const warmModals = () => {
+  import("./components/TaskModal");
+  import("./components/GoalModal");
+  import("./components/AppModal");
+  import("./components/TimetableModal");
+  import("./components/FoodModal");
+};
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import { prefetchMainRoutesWhenIdle, routeLoaders } from "./lib/routeLoaders";
@@ -54,8 +64,15 @@ function useTheme(theme) {
   }, [theme]);
 }
 
-function Shell() {
+// Isolated so store edits re-render only this null component, not the
+// whole shell (sidebar/tabbar/modals) on every keystroke/tick.
+function ThemeSync() {
   const { state } = useStore();
+  useTheme(state.settings.theme);
+  return null;
+}
+
+function Shell() {
   const { pathname } = useLocation();
   // Each page opens at the top (no inherited mid-list scroll position).
   useEffect(() => {
@@ -63,8 +80,13 @@ function Shell() {
   }, [pathname]);
   // Warm main-page chunks during idle time so navigation feels instant.
   useEffect(() => prefetchMainRoutesWhenIdle(), []);
+  useEffect(() => {
+    const id = "requestIdleCallback" in window
+      ? window.requestIdleCallback(warmModals, { timeout: 4000 })
+      : window.setTimeout(warmModals, 2500);
+    return () => ("cancelIdleCallback" in window ? window.cancelIdleCallback(id) : window.clearTimeout(id));
+  }, []);
   const { openTask } = useUI();
-  useTheme(state.settings.theme);
 
   // "N" opens a new task from anywhere
   useEffect(() => {
@@ -83,6 +105,7 @@ function Shell() {
 
   return (
     <div className="app">
+      <ThemeSync />
       <Background />
       <Sidebar />
       <main className="main">
@@ -113,11 +136,13 @@ function Shell() {
       <TabBar />
       <Fab />
       <ReminderEngine />
-      <TaskModal />
-      <GoalModal />
-      <AppModal />
-      <TimetableModal />
-      <FoodModal />
+      <Suspense fallback={null}>
+        <TaskModal />
+        <GoalModal />
+        <AppModal />
+        <TimetableModal />
+        <FoodModal />
+      </Suspense>
     </div>
   );
 }
